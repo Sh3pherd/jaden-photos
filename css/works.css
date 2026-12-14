@@ -1,0 +1,167 @@
+/* Gallery page (works.html) */
+
+.site-nav {
+  background: linear-gradient(to bottom, rgba(14,13,11,0.6), transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── Hero carousel ── */
+#hero {
+  position: relative;
+  height: 65vh;
+  overflow: hidden;
+  margin-top: 6rem;
+}
+.carousel-track {
+  display: flex;
+  height: 100%;
+  gap: 3px;
+  will-change: transform;
+}
+.carousel-slide {
+  flex-shrink: 0;
+  height: 100%;
+  width: 35vw;
+}
+.carousel-slide:nth-child(even) { margin-top: 3vh; height: calc(100% - 3vh); }
+.carousel-slide > img { object-fit: cover; }
+.carousel-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(14,13,11,0.5) 100%);
+}
+
+/* ── Intro ── */
+#intro {
+  padding: 6rem var(--gutter);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.intro-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 2rem;
+}
+.intro-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.15;
+  margin-bottom: 2rem;
+}
+.intro-title em { font-style: italic; color: var(--rust); }
+.intro-text {
+  font-size: 0.75rem;
+  line-height: 2;
+  color: var(--mist);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ── Gallery ── */
+#gallery { padding: 6rem var(--gutter); }
+.gallery-section { margin-bottom: 8rem; }
+.js .gallery-section.reveal { transform: translateY(40px); }
+.js .gallery-section.reveal.visible { transform: none; }
+
+.shoot-label {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(240,235,227,0.1);
+}
+.shoot-label-num { font-family: var(--serif); font-size: 2.2rem; color: var(--rust); line-height: 1; }
+.shoot-label h2 {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.1;
+}
+.shoot-label p {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+.shoot-desc {
+  font-size: 0.75rem;
+  color: var(--mist);
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+  max-width: 700px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+.photo-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; margin: 0; }
+.photo-card .curtain {
+  height: 100%;
+  background: none;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.photo-card .curtain > img { object-fit: contain; }
+.photo-card:hover .curtain { transform: scale(1.05); }
+
+.photo-card figcaption {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14,13,11,0.9) 0%, rgba(14,13,11,0.3) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.photo-card:hover figcaption { opacity: 1; }
+.photo-card-title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.1;
+}
+.photo-card-meta {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+.shoot-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(240,235,227,0.15), transparent);
+  margin: 6rem 0;
+}
+
+.site-footer { padding-block: 4rem; margin-top: 4rem; }
+
+/* Touch screens: no hover, so keep captions visible */
+@media (hover: none) {
+  .photo-card figcaption { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  #hero { height: 50vh; margin-top: 5rem; }
+  .carousel-slide { width: 90vw; }
+  #intro { padding: 4rem var(--gutter); }
+  #gallery { padding: 4rem var(--gutter); }
+  .photo-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .shoot-label { flex-direction: column; align-items: flex-start; }
+}
+
+/* Reduced motion: no auto-scroll, let people swipe/scroll the strip instead */
+@media (prefers-reduced-motion: reduce) {
+  #hero { overflow-x: auto; }
+}

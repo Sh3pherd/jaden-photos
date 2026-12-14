@@ -1,0 +1,201 @@
+/* Shared styles for every page: tokens, reset, nav, footer, reveal effects, custom cursor. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f0ebe3;
+  --ink: #0e0d0b;
+  --rust: #b84d2a;
+  --mist: #8c8880;
+  --line: rgba(240, 235, 227, 0.07);
+  --gutter: 3rem;
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 1px solid var(--rust); outline-offset: 4px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  z-index: 10000;
+  background: var(--rust);
+  color: var(--cream);
+  padding: 0.6rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── Film-grain overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ── Nav ── */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem var(--gutter);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible { opacity: 1; }
+
+/* ── Section label ── */
+.section-label {
+  font-size: 0.6rem;
+  font-weight: inherit;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.section-label::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 50px;
+  background: var(--rust);
+}
+
+/* ── Footer ── */
+.site-footer {
+  padding: 3rem var(--gutter);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site-footer p { font-size: 0.6rem; letter-spacing: 0.15em; color: var(--mist); }
+.footer-socials { display: flex; gap: 2rem; }
+.footer-socials a {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--mist);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.footer-socials a:hover, .footer-socials a:focus-visible { color: var(--cream); }
+
+/* ── Scroll reveal (only hides content when JS is running) ── */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition-delay: var(--delay, 0s);
+}
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ── Image curtain: a dark cover that fades once the image has loaded ── */
+.curtain { position: relative; overflow: hidden; background: #1a1814; }
+.js .curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.js .curtain.revealed::after { opacity: 0; }
+.curtain > img { width: 100%; height: 100%; }
+
+/* ── Custom cursor (mouse/trackpad only; site.js adds .has-cursor) ── */
+.cursor-dot, .cursor-ring { display: none; }
+.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.has-cursor .cursor-dot, .has-cursor .cursor-ring {
+  display: block;
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--rust);
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid rgba(240, 235, 227, 0.4);
+  z-index: 9998;
+}
+.cursor-dot, .cursor-ring { transition: scale 0.25s ease, opacity 0.3s ease; }
+.has-cursor:has(a:hover, button:hover) .cursor-dot { scale: 0.5; }
+.has-cursor:has(a:hover, button:hover) .cursor-ring { scale: 1.5; opacity: 0.6; }
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  :root { --gutter: 1.5rem; }
+  .site-nav { padding: 1.5rem var(--gutter); }
+  .nav-links { gap: 1.25rem; }
+  .nav-links .nav-secondary { display: none; }
+  .site-footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+}
+
+/* ── Respect reduced-motion preferences ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
