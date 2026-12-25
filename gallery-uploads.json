@@ -1,0 +1,18 @@
+---
+layout: null
+---
+[
+{%- assign files = site.static_files | sort: "path" -%}
+{%- assign first = true -%}
+{%- for file in files -%}
+  {%- assign parts = file.path | remove_first: "/" | split: "/" -%}
+  {%- assign ext = file.extname | downcase -%}
+  {%- if parts[0] == "galleries" -%}
+    {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" or ext == ".avif" -%}
+      {%- unless first -%},{%- endunless -%}
+      {"gallery": {{ parts[1] | jsonify }}, "path": {{ file.path | relative_url | uri_escape | jsonify }}, "name": {{ file.name | jsonify }}}
+      {%- assign first = false -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]
