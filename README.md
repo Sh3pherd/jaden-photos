@@ -53,4 +53,4 @@ The dashboard does not store your access token in local storage, cookies, reposi
 
 The gallery catalog is now `gallery-catalog.json`. Existing photos remain at their original paths. New uploads go in the appropriate gallery folder and are added to the catalog. The original direct-folder upload workflow still works: unlisted images in gallery folders are appended automatically. Moving a photo between collections changes its catalog placement, not its filename. Removing photos hides them in the gallery and leaves original files recoverable in the repo. The catalog is public photography content, never an access credential.
 
-The dashboard can be reached directly at `/admin/`; there is intentionally no public admin link in the site's navigation.
+The homepage footer includes an optional Admin sign in link to `/admin/`. Visitors do not need to sign in. A prepared Google-account editor is in `_google-admin/`; it requires a private Google Apps Script deployment before switching the live login.
