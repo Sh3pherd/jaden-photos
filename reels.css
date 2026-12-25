@@ -1,0 +1,11 @@
+/* The reel is a native scrolling region with repeated visual copies for a seamless loop. */
+.reel.reel-loop{scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;user-select:none}
+.reel.reel-loop::-webkit-scrollbar{display:none}
+.reel-loop .reel-track{animation:none;position:relative}
+.reel-loop .reel-img{display:block;flex-shrink:0;-webkit-user-drag:none}
+.reel-loop:focus-visible{outline:2px solid var(--sky);outline-offset:-3px}
+.reel-controls{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:.2rem auto 0;padding:.2rem}
+.reel-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:700 1.35rem system-ui;cursor:pointer}
+.reel-controls button:nth-child(2){font-size:.95rem}
+.reel-controls button:hover{border-color:var(--sky)}
+.reel-controls button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
