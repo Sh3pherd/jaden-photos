@@ -1,6 +1,6 @@
 # Private Google sign-in for Jaden Photos
 
-This is a prepared **Google Apps Script** web app, not a deployed service. The public photography site stays accessible without signing in. The existing GitHub-key editor remains available until the Google deployment is verified.
+This **Google Apps Script** web app is deployed and verified. Access it at https://jaden.gorrillas.net/admin/. The public photography site remains accessible without signing in. The following steps document how to recreate the private deployment if necessary.
 
 ## One-time private setup
 
@@ -11,7 +11,7 @@ This is a prepared **Google Apps Script** web app, not a deployed service. The p
    - GITHUB_TOKEN: a **fresh**, private fine-grained GitHub token belonging to Sh3pherd, restricted to the jaden-photos repository with Contents: Read and write. Create it at https://github.com/settings/personal-access-tokens/new. Revoke any previously exposed token. Never put credentials into this repository or chat.
 4. Choose Deploy → New deployment → Web app. Set Execute as to **User accessing the web app** and Who has access to **Only myself**. Approve required Google permissions as the owner. The optional appsscript.json manifest documents the expected settings and scopes.
 5. Copy the deployed web app URL (ends in /exec). Open it while signed into the authorized Google account and make sure the editor loads. Check in a private browser session or another account that access is denied. Share only the deployment URL so the site's /admin/ entry point can be connected to it.
-6. After verification, replace the old public admin entry page with a link to this Google web app; retire the browser-based PAT editor. Do not store the token in that link.
+6. After verification, update the existing admin entry page with the new deployment URL if it changed. Never store the token in that link.
 
 The Google deployment is owner-only; every server call independently checks the active and effective Google identities against ADMIN_EMAIL. The GitHub token is kept in Script Properties, never sent to the browser. Do not share editor access to the Apps Script project itself. Rotate the token privately when it expires.
 

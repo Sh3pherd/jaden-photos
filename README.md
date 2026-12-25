@@ -32,25 +32,17 @@ The dark and light themes, common navigation, and footer are styled in `site.css
 
 ## Website administration
 
-Visit [the admin dashboard](https://jaden.gorrillas.net/admin/). This is a GitHub-backed editor; no extra hosting service or database is required. The dashboard itself is a public static page, but GitHub enforces all repository reads/writes that require authorization. Only the authorized repository owner `Sh3pherd` is accepted by the dashboard UI. Existing repository collaborators retain their normal GitHub permissions outside the dashboard.
+Use [Admin sign in](https://jaden.gorrillas.net/admin/) in the homepage footer. The link opens the private Google Apps Script editor. The site owner signs in with the authorized Google account; visitors never need an account. Google limits the deployment to its owner, and the server independently checks the authorized email on every request.
 
-### Create your access key
-
-1. In your own GitHub account, open <https://github.com/settings/personal-access-tokens/new>.
-2. Give the fine-grained token a recognizable name (for example, Jaden Photos Admin) and an expiration date.
-3. Set **Resource owner** to Sh3pherd. Select **Only select repositories** and choose **jaden-photos**.
-4. Under repository permissions, give **Contents: Read and write** (Metadata read is automatic). Do not grant additional permissions.
-5. Generate the token, copy it directly into the dashboard login field, and keep it private. Never send the token in chat, email, or commit it. Revoke or rotate it through GitHub settings.
-
-The dashboard does not store your access token in local storage, cookies, repository files, or a URL. It keeps it in tab memory and sends it directly to GitHub over HTTPS. Signing out or refreshing clears it. GitHub enforces the token's permissions; a public static website cannot securely implement an independent password or server-side session.
+The private server uses a fine-grained GitHub token with Contents: Read and write for this repository. It is saved only in Apps Script's private Script Properties, not in the website or browser. Rotate the credential there before it expires, and never send the token in chat or email. The former browser-based token login has been retired; normal GitHub repository access is unaffected.
 
 ### Editing and publishing
 
-- Galleries & photos: add, rename, reorder, move, hide or restore photos, create new galleries, and upload new images.
-- Page text & pricing: change the site copy and set actual prices when you have them.
+- Galleries & photos: add, rename, reorder, move, hide or restore photos, create collections, and upload photos (up to 8 MB per file, 20 MB per publish).
+- Page text & pricing: update website text and actual pricing.
 - Featured photos: change the four homepage selections and gallery links.
-- Review & publish: review changed file names and publish all staged edits in one Git commit. Do not refresh before publishing. If someone else updates the repository while you edit, the dashboard refuses to overwrite the new branch head; reload after copying any unsaved text.
+- Review & publish: review changed files and commit edits together. Changes are not live until published; GitHub Pages rebuilds afterward. Concurrent changes to the branch cause the editor to reject the publish rather than overwrite another update.
 
-The gallery catalog is now `gallery-catalog.json`. Existing photos remain at their original paths. New uploads go in the appropriate gallery folder and are added to the catalog. The original direct-folder upload workflow still works: unlisted images in gallery folders are appended automatically. Moving a photo between collections changes its catalog placement, not its filename. Removing photos hides them in the gallery and leaves original files recoverable in the repo. The catalog is public photography content, never an access credential.
+The catalog is `gallery-catalog.json`. Existing originals stay at their original paths; new images use the existing gallery-folder conventions. Removing photos hides them rather than deleting the originals. Direct folder uploads remain supported.
 
-The homepage footer includes an optional Admin sign in link to `/admin/`. Visitors do not need to sign in. A prepared Google-account editor is in `_google-admin/`; it requires a private Google Apps Script deployment before switching the live login.
+The deployed Google Apps Script source and maintenance instructions are in `_google-admin/`. The former static editor assets are retained in the repository for compatibility and history, but its token-login page is no longer served.
