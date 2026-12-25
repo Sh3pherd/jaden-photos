@@ -2,8 +2,9 @@
   const root = document.documentElement, theme = document.getElementById('theme-toggle');
   const apply = (mode) => {
     root.dataset.theme = mode;
-    theme.textContent = mode === 'light' ? 'Dark mode' : 'Light mode';
-    theme.setAttribute('aria-label', 'Switch to ' + (mode === 'light' ? 'dark' : 'light') + ' mode');
+    const label = 'Switch to ' + (mode === 'light' ? 'dark' : 'light') + ' mode';
+    theme.setAttribute('aria-label', label);
+    theme.title = label;
     document.querySelector('meta[name="theme-color"]').content = mode === 'light' ? '#eaf7ff' : '#0a1a28';
   };
   apply(root.dataset.theme || 'dark');

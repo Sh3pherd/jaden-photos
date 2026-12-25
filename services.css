@@ -4,7 +4,7 @@
 .hero-content{max-width:1000px}
 .eyebrow{display:inline-block;background:var(--sun);font-weight:800;font-size:.85rem;padding:.3rem 1rem;border-radius:999px;margin-bottom:1.2rem}
 h1{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(2.8rem,7vw,6rem);line-height:1.02;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--sky)}
+h1 em{font-style:normal;color:inherit}
 .sub{margin-top:1.5rem;max-width:520px;font-size:1.15rem;color:var(--navy)}
 #hero .slot{margin-top:3rem;aspect-ratio:21/9}
 section{padding:6rem 3rem}
@@ -16,7 +16,7 @@ section{padding:6rem 3rem}
 .band{background:var(--white);border-radius:40px;margin:0 1.5rem}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1}
-h2 em{font-style:normal;color:var(--deep)}
+h2 em{font-style:normal;color:inherit}
 .intro p{color:var(--soft)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .card{padding:2.2rem;background:var(--white);border-radius:28px;border:2px solid var(--mid);}
@@ -39,7 +39,7 @@ section{padding:4rem 1.5rem}.band{margin:0 .5rem;border-radius:28px}
 .grid .slot:nth-child(1){grid-row:auto;aspect-ratio:4/3}.grid .slot:nth-child(4){grid-column:auto;aspect-ratio:4/3}
 footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}}
 .eyebrow,.num{color:var(--ink)}
-.label,h2 em,footer a{color:var(--sky)}
+.label,footer a{color:var(--sky)}
 .slot{object-fit:cover}
 .service-portfolio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .service-portfolio .photo-card{display:block;border-radius:24px;overflow:hidden;border:2px solid var(--line);background:var(--surface)}

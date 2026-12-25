@@ -1,7 +1,7 @@
 #intro{padding:9rem 3rem 3rem;text-align:center}
 #intro>*{max-width:760px;margin-left:auto;margin-right:auto}
 .intro-title{font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;margin-bottom:1.4rem}
-.intro-title em{color:var(--sky)}
+.intro-title em{color:inherit}
 .intro-text{font-size:1.1rem;color:var(--mist)}
 #reel-wrap{padding:0 0 2rem}#reel-wrap .reel{margin-top:0}
 #gallery{padding:4rem 3rem}

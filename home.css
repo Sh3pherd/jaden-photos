@@ -1,6 +1,6 @@
 #hero{padding:9rem 3rem 3rem}
 .hero-title{font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-.01em}
-.hero-title em{color:var(--sky)}
+.hero-title em{color:inherit}
 .hero-sub{margin-top:1.5rem;font-size:1.15rem;max-width:520px;color:var(--mist)}
 #hero .reel{margin:3rem -3rem 0}
 #works,#about,#services,#contact{padding:6rem 3rem}
@@ -20,7 +20,7 @@
 .about-portrait-img{width:100%;aspect-ratio:3/4;border-radius:28px;background:var(--bg) url("17.jpg") center/cover no-repeat;border:2px solid var(--line)}
 .portrait-tag{position:absolute;bottom:-1rem;right:-1rem;background:var(--sun);color:var(--ink);font-weight:800;padding:.6rem 1.3rem;border-radius:999px}
 .about-text h2{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1;margin-bottom:1.4rem}
-.about-text h2 em{color:var(--sky)}
+.about-text h2 em{color:inherit}
 .about-text p{color:var(--mist);margin-bottom:1rem}
 .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
 .about-stats>div{background:var(--bg);border-radius:20px;padding:1.2rem}
@@ -33,7 +33,7 @@
 .service-desc{font-size:.95rem;color:var(--mist)}
 #contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 .contact-title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:1.05}
-.contact-title em{color:var(--sky)}
+.contact-title em{color:inherit}
 .contact-sub{color:var(--mist);margin-top:1.2rem}
 .contact-form{display:flex;flex-direction:column;gap:1rem}
 .form-field input,.form-field textarea{width:100%;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:.9rem 1.2rem;color:var(--text);font-family:'Nunito',sans-serif;font-size:1rem;resize:none}
