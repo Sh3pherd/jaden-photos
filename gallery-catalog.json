@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "galleries": [
+    {
+      "slug": "the-gazes",
+      "name": "The Gazes",
+      "subtitle": "Portrait Series",
+      "description": "Portraits in natural light, especially when people are comfortable being themselves.",
+      "photos": [
+        {
+          "path": "1.jpg",
+          "title": "On the deck",
+          "meta": "Portrait"
+        },
+        {
+          "path": "2.jpg",
+          "title": "At the wheel",
+          "meta": "Portrait"
+        },
+        {
+          "path": "4.jpg",
+          "title": "Resting by the rail",
+          "meta": "Portrait"
+        },
+        {
+          "path": "6.jpg",
+          "title": "At sea",
+          "meta": "Portrait"
+        }
+      ]
+    },
+    {
+      "slug": "fur-and-familiarity",
+      "name": "Fur & Familiarity",
+      "subtitle": "Pet Photography",
+      "description": "A few of my favorite moments with pets, from close-ups to candid portraits.",
+      "photos": [
+        {
+          "path": "28.jpg",
+          "title": "Kitty",
+          "meta": "Pet portrait"
+        },
+        {
+          "path": "30.jpg",
+          "title": "Kitty under the couch",
+          "meta": "Candid"
+        },
+        {
+          "path": "31.jpg",
+          "title": "Kitty",
+          "meta": "Pet portrait"
+        }
+      ]
+    },
+    {
+      "slug": "wild-moments",
+      "name": "Wild Moments",
+      "subtitle": "Nature & Documentary",
+      "description": "Small details, plants and wildlife found while exploring parks and trails.",
+      "photos": [
+        {
+          "path": "24.jpg",
+          "title": "Forest floor",
+          "meta": "Nature"
+        },
+        {
+          "path": "25.jpg",
+          "title": "Spring growth",
+          "meta": "Nature"
+        },
+        {
+          "path": "26.jpg",
+          "title": "Jack-in-the-pulpit",
+          "meta": "Nature"
+        },
+        {
+          "path": "27.jpg",
+          "title": "Ferns",
+          "meta": "Nature"
+        },
+        {
+          "path": "7.jpg",
+          "title": "Pink flowers",
+          "meta": "Nature"
+        },
+        {
+          "path": "8.jpg",
+          "title": "Lizard",
+          "meta": "Wildlife"
+        },
+        {
+          "path": "9.jpg",
+          "title": "Duck",
+          "meta": "Wildlife"
+        }
+      ]
+    },
+    {
+      "slug": "abstractions",
+      "name": "Abstractions",
+      "subtitle": "Fine Art Study",
+      "description": "Studies in shape, texture and light, looking closely at ordinary things.",
+      "photos": [
+        {
+          "path": "17.jpg",
+          "title": "Shell study",
+          "meta": "Fine art"
+        },
+        {
+          "path": "19.jpg",
+          "title": "The Weight of Silence",
+          "meta": "Fine art"
+        }
+      ]
+    },
+    {
+      "slug": "boat-photos",
+      "name": "Boat Photos",
+      "subtitle": "Portraits & Travel",
+      "description": "Portraits and scenes photographed on the water.",
+      "photos": [
+        {
+          "path": "20.jpg",
+          "title": "By the rail",
+          "meta": "Portrait"
+        },
+        {
+          "path": "21.jpg",
+          "title": "Sails and sky",
+          "meta": "Travel"
+        },
+        {
+          "path": "22.jpg",
+          "title": "On the deck",
+          "meta": "Portrait"
+        },
+        {
+          "path": "23.jpg",
+          "title": "At sea",
+          "meta": "Portrait"
+        }
+      ]
+    },
+    {
+      "slug": "northern-lights",
+      "name": "Northern Lights",
+      "subtitle": "Night Photography",
+      "description": "A collection of the northern lights over the Twin Cities.",
+      "photos": [
+        {
+          "path": "32.jpg",
+          "title": "Aurora over the lake",
+          "meta": "Night photography"
+        },
+        {
+          "path": "33.jpg",
+          "title": "Looking up",
+          "meta": "Night photography"
+        },
+        {
+          "path": "34.jpg",
+          "title": "Lights and color",
+          "meta": "Night photography"
+        },
+        {
+          "path": "35.jpg",
+          "title": "Color in the sky",
+          "meta": "Night photography"
+        }
+      ]
+    },
+    {
+      "slug": "open-landscapes",
+      "name": "Open Landscapes",
+      "subtitle": "Landscape Photography",
+      "description": "Wide views of the places I’ve explored.",
+      "photos": [
+        {
+          "path": "13.jpg",
+          "title": "Forest and water",
+          "meta": "Landscape"
+        }
+      ]
+    },
+    {
+      "slug": "in-motion",
+      "name": "In Motion",
+      "subtitle": "Sports & Action",
+      "description": "A collection for sports, racing and other fast-moving subjects.",
+      "photos": []
+    }
+  ],
+  "services": [
+    {
+      "slug": "photography",
+      "name": "Aerial photography",
+      "photos": []
+    },
+    {
+      "slug": "videography",
+      "name": "Videography",
+      "photos": []
+    },
+    {
+      "slug": "photogrammetry",
+      "name": "Photogrammetry",
+      "photos": []
+    },
+    {
+      "slug": "flight-operations",
+      "name": "Flight operations",
+      "photos": []
+    }
+  ],
+  "hidden": []
+}
