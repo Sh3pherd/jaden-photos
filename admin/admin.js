@@ -105,7 +105,7 @@ function renderGalleries(){
  }
  const upload=elem('div','upload'),label=elem('label','','Add photos to '+g.name);label.htmlFor='photo-upload';
  const picker=elem('input');picker.id='photo-upload';picker.type='file';picker.multiple=true;picker.accept='image/jpeg,image/png,image/webp,image/gif,image/avif';picker.addEventListener('change',()=>{addPhotos(g,[...picker.files]);picker.value='';});
- upload.append(label,picker,elem('p','hint','JPEG, PNG, WebP, GIF or AVIF · up to 8 MB each · original filenames retained when safe.'));content.append(upload);
+ upload.append(label,picker,elem('p','hint','JPEG, PNG and WebP are resized (max 2000 px) and stripped of source metadata. JPEGs receive copyright information. GIF/AVIF are kept as supplied; use a prepared JPEG for privacy. Up to 8 MB each; keep originals separately.'));content.append(upload);
  if(!g.photos.length)content.append(elem('p','empty','No photos in this collection yet.'));
  const grid=elem('div','grid');
  g.photos.forEach((photo,i)=>{
@@ -130,16 +130,46 @@ function removePhoto(g,photo,rerender=true){
  }else if(!groups().some(x=>x.photos.some(p=>p.path===photo.path))&&!catalog.hidden.includes(photo.path))catalog.hidden.push(photo.path);
  markCatalog();if(rerender)render();
 }
-function addPhotos(g,files){
+// Make web-sized JPEG/PNG/WebP copies in the browser; no original files are modified.
+async function prepareUpload(file){
+ if(!/\.(jpe?g|png|webp)$/i.test(file.name))return file; // Keep GIF/AVIF fidelity; export a JPEG first for metadata stripping.
+ const type=/\.jpe?g$/i.test(file.name)?'image/jpeg':/\.png$/i.test(file.name)?'image/png':'image/webp';
+ const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
+ try{
+  const scale=Math.min(1,2000/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext('2d',{alpha:type!=='image/jpeg'});if(!ctx)throw Error('Image processing unavailable');
+  if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  let blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Could not export image')),type,.84));
+  if(blob.type!==type)throw Error('Browser cannot export '+type);
+  if(type==='image/jpeg'){
+   // Minimal EXIF TIFF directory with only Artist and Copyright (no GPS).
+   const values=['Jaden Gorrilla\0','Copyright Jaden Gorrilla. All rights reserved.\0'].map(s=>new TextEncoder().encode(s));
+   const tiff=new Uint8Array(38+values[0].length+values[1].length),v=new DataView(tiff.buffer);
+   tiff.set([73,73]);v.setUint16(2,42,true);v.setUint32(4,8,true);v.setUint16(8,2,true);
+   let off=38;[315,33432].forEach((tag,i)=>{const at=10+i*12;v.setUint16(at,tag,true);v.setUint16(at+2,2,true);v.setUint32(at+4,values[i].length,true);v.setUint32(at+8,off,true);tiff.set(values[i],off);off+=values[i].length});
+   const bytes=new Uint8Array(await blob.arrayBuffer()),length=2+6+tiff.length;
+   blob=new Blob([bytes.slice(0,2),Uint8Array.of(255,225,length>>8,length&255,69,120,105,102,0,0),tiff,bytes.slice(2)],{type});
+  }
+  return new File([blob],file.name,{type,lastModified:file.lastModified});
+ }finally{bitmap.close()}
+}
+async function addPhotos(g,files){
+ if(busy)return;busy=true;updateReview();status('Preparing web-sized photos…');
  const used=new Set([...originalPaths,...pending.keys()]);let total=[...pending.values()].reduce((n,p)=>n+p.file.size,0),added=0,skipped=[];
- for(const file of files){
-  if(!imageExt.test(file.name)||!file.type.startsWith('image/')||!file.size||file.size>maxFile||total+file.size>maxTotal){skipped.push(file.name);continue;}
+ try{for(const input of files){
+  let file=input;
+  if(!imageExt.test(file.name)||!file.type.startsWith('image/')||!file.size||file.size>maxFile ){skipped.push(file.name);continue;}
+  try{file=await prepareUpload(file)}catch(_){skipped.push(file.name);continue;}
+  if(file.size>maxFile||total+file.size>maxTotal){skipped.push(file.name);continue;}
   let name=file.name.replace(/[\\/:#?\x00-\x1f]/g,'-').replace(/^\.+/,'');if(!name||!imageExt.test(name)){skipped.push(file.name);continue;}
   const ext=name.slice(name.lastIndexOf('.')),stem=name.slice(0,-ext.length);let path='galleries/'+g.slug+'/'+name,i=2;
   while(used.has(path))path='galleries/'+g.slug+'/'+stem+'-'+i+++ext;
   used.add(path);pending.set(path,{file,url:URL.createObjectURL(file)});g.photos.push({path,title:titleFor(path),meta:''});total+=file.size;added++;
  }
- if(added){markCatalog();render();}
+ if(added){markCatalog();}
+ }finally{busy=false;render();updateReview();}
  status((added?added+' photo(s) staged. ':'')+(skipped.length?'Skipped unsupported/oversized files: '+skipped.join(', '):''),skipped.length?'error':'ok');
 }
 function serialize(doc){return '<!DOCTYPE html>\n'+doc.documentElement.outerHTML+'\n';}
@@ -198,7 +228,7 @@ function syncStaticGallery(){
   if(i)main.append(node('div','shoot-divider'));
   const sect=node('section','gallery-section');sect.id=g.slug;sect.dataset.uploadGallery=g.slug;
   const label=node('div','shoot-label'),txt=node('div','shoot-label-text');txt.append(node('h3','',g.name),node('p','',g.subtitle));label.append(node('div','shoot-label-num',String(i+1).padStart(2,'0')),txt);
-  sect.append(label,node('p','shoot-desc',g.description));if(!g.photos.length)sect.append(node('p','gallery-empty','Photos will be added here as they become available.'));
+  sect.append(label,node('p','shoot-desc',g.description));if(!g.photos.length)sect.append(node('p','gallery-empty','Photos coming soon.'));
   const grid=node('div','photo-grid');grid.append(...g.photos.filter(p=>safeImagePath(p.path)).map(photoCard));sect.append(grid);main.append(sect);
  });
  dirtyPages.add('works.html');

@@ -46,3 +46,13 @@ The private server uses a fine-grained GitHub token with Contents: Read and writ
 The catalog is `gallery-catalog.json`. Existing originals stay at their original paths; new images use the existing gallery-folder conventions. Removing photos hides them rather than deleting the originals. Direct folder uploads remain supported.
 
 The deployed Google Apps Script source and maintenance instructions are in `_google-admin/`. The static GitHub-key editor uses `admin/key.html`, `admin/admin.js`, and `admin/admin.css`. Both editors publish to the same repository and reject stale branch changes.
+
+### Portfolio polish, photo privacy and copyright
+
+The public pages use shared `polish.css` and `interactions.js`: keyboard/swipe photo viewer, accessible theme/menu transitions, copyright and privacy links, and contact form feedback. The catalog remains the source for gallery descriptions. Keep gallery IDs and page editing selectors intact.
+
+JPEGs published in this revision are web-sized copies (maximum 2000 pixels on the longest edge), with source EXIF/location metadata removed and a minimal Artist/Copyright record. Original bytes remain in the prior Git commit `706c5037a883f4579479c2d2b5794eba2f8a07ec`; Git history is not private, and old copies may still exist in caches. Keep archival originals in private local storage. The filenames and URLs are unchanged. For offline JPEG preparation, use `python tools/prepare-photos.py /path/to/private/originals /path/to/web-output` with Pillow installed; use a separate output folder. Do not upload originals to the public repository.
+
+The GitHub-key editor automatically prepares JPEG/PNG/WebP uploads; JPEG output includes ownership metadata. GIF/AVIF are retained as supplied, so export a prepared JPEG first if metadata privacy matters. The equivalent Google Apps Script source is included but its live deployment must be updated separately to activate the upload enhancement; existing Google editing continues to work. Until that update, prepare photographs before uploading with Google.
+
+`robots.txt` expresses disallow rules for common data collectors; it cannot enforce copyright, prevent scraping or hide credentials. Admin HTML keeps its existing noindex directives and is omitted from the sitemap. Ordinary search crawlers may read the noindex directive.

@@ -5,7 +5,7 @@
       "slug": "the-gazes",
       "name": "The Gazes",
       "subtitle": "Portrait Series",
-      "description": "Portraits in natural light, especially when people are comfortable being themselves.",
+      "description": "Portraits in natural light, with people just being themselves.",
       "photos": [
         {
           "path": "1.jpg",
@@ -33,7 +33,7 @@
       "slug": "fur-and-familiarity",
       "name": "Fur & Familiarity",
       "subtitle": "Pet Photography",
-      "description": "A few of my favorite moments with pets, from close-ups to candid portraits.",
+      "description": "A few favorite photos of pets, from close-ups to the funny little moments.",
       "photos": [
         {
           "path": "28.jpg",
@@ -56,7 +56,7 @@
       "slug": "wild-moments",
       "name": "Wild Moments",
       "subtitle": "Nature & Documentary",
-      "description": "Small details, plants and wildlife found while exploring parks and trails.",
+      "description": "Plants, wildlife and little things I’ve spotted along parks and trails.",
       "photos": [
         {
           "path": "24.jpg",
@@ -99,7 +99,7 @@
       "slug": "abstractions",
       "name": "Abstractions",
       "subtitle": "Fine Art Study",
-      "description": "Studies in shape, texture and light, looking closely at ordinary things.",
+      "description": "A closer look at the shapes, textures and light in everyday things.",
       "photos": [
         {
           "path": "17.jpg",
@@ -117,7 +117,7 @@
       "slug": "boat-photos",
       "name": "Boat Photos",
       "subtitle": "Portraits & Travel",
-      "description": "Portraits and scenes photographed on the water.",
+      "description": "People and places photographed out on the water.",
       "photos": [
         {
           "path": "20.jpg",
@@ -145,7 +145,7 @@
       "slug": "northern-lights",
       "name": "Northern Lights",
       "subtitle": "Night Photography",
-      "description": "A collection of the northern lights over the Twin Cities.",
+      "description": "A few nights spent photographing the northern lights over the Twin Cities.",
       "photos": [
         {
           "path": "32.jpg",
@@ -186,7 +186,7 @@
       "slug": "in-motion",
       "name": "In Motion",
       "subtitle": "Sports & Action",
-      "description": "A collection for sports, racing and other fast-moving subjects.",
+      "description": "Sports, racing and anything else that doesn’t stand still.",
       "photos": []
     }
   ],

@@ -30,7 +30,7 @@
     const label=el('div','shoot-label');label.append(el('div','shoot-label-num',String(i+1).padStart(2,'0')));
     const labelText=el('div','shoot-label-text');labelText.append(el('h3','',g.name),el('p','',g.subtitle||''));label.append(labelText);
     s.append(label,el('p','shoot-desc',g.description||''));
-    if(!g.photos.length)s.append(el('p','gallery-empty','Photos will be added here as they become available.'));
+    if(!g.photos.length)s.append(el('p','gallery-empty','Photos coming soon.'));
     const grid=el('div','photo-grid');fill(grid,g.photos);s.append(grid);return s;
   }
   async function readJSON(path) {const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('Gallery data unavailable');return r.json();}
@@ -68,8 +68,8 @@
           const g=catalog.services.find(g=>g.slug===s.dataset.uploadGallery); if(!g)continue;
           const grid=s.querySelector('.service-portfolio'); if(!grid)continue;
           fill(grid,g.photos);const empty=s.querySelector('.gallery-empty');
-          if(g.photos.length)empty?.remove();else if(!empty)grid.before(el('p','gallery-empty','Project examples will be added here when available.'));
+          if(g.photos.length)empty?.remove();else if(!empty)grid.before(el('p','gallery-empty','Examples coming soon.'));
         }
       }
-    }).catch(err=>console.warn('Gallery update unavailable.'));
+    }).catch(err=>console.warn('Gallery update unavailable.')).finally(()=>document.dispatchEvent(new Event('gallery:ready')));
 })();
