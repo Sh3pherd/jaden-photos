@@ -32,17 +32,17 @@ The dark and light themes, common navigation, and footer are styled in `site.css
 
 ## Website administration
 
-Use [Admin sign in](https://jaden.gorrillas.net/admin/) in the homepage footer. The link opens the private Google Apps Script editor. The site owner signs in with the authorized Google account; visitors never need an account. Google limits the deployment to its owner, and the server independently checks the authorized email on every request.
+Use [Admin sign in](https://jaden.gorrillas.net/admin/) in the homepage footer. The link opens a choice between Google sign-in and a GitHub access key. Visitors never need an account. Google limits the deployment to its owner, and the server independently checks the authorized email on every request. The GitHub-key option validates the authorized GitHub account and uses GitHub's repository permissions.
 
-The private server uses a fine-grained GitHub token with Contents: Read and write for this repository. It is saved only in Apps Script's private Script Properties, not in the website or browser. Rotate the credential there before it expires, and never send the token in chat or email. The former browser-based token login has been retired; normal GitHub repository access is unaffected.
+The private server uses a fine-grained GitHub token with Contents: Read and write for this repository. It is saved only in Apps Script's private Script Properties, not in the website or browser. Rotate the credential there before it expires, and never send the token in chat or email. The optional GitHub-key editor at `/admin/key.html` uses a fine-grained token for `Sh3pherd/jaden-photos` with Contents: Read and write. It sends the key only to GitHub over HTTPS and keeps it in tab memory until sign-out or refresh; it does not store the key in the website, local storage, or cookies. Use a fresh token and never share it.
 
 ### Editing and publishing
 
-- Galleries & photos: add, rename, reorder, move, hide or restore photos, create collections, and upload photos (up to 8 MB per file, 20 MB per publish).
+- Galleries & photos: add, rename, reorder, move, hide or restore photos, create collections, and upload photos (up to 8 MB per file; 20 MB per Google publish or 40 MB per GitHub-key publish).
 - Page text & pricing: update website text and actual pricing.
 - Featured photos: change the four homepage selections and gallery links.
 - Review & publish: review changed files and commit edits together. Changes are not live until published; GitHub Pages rebuilds afterward. Concurrent changes to the branch cause the editor to reject the publish rather than overwrite another update.
 
 The catalog is `gallery-catalog.json`. Existing originals stay at their original paths; new images use the existing gallery-folder conventions. Removing photos hides them rather than deleting the originals. Direct folder uploads remain supported.
 
-The deployed Google Apps Script source and maintenance instructions are in `_google-admin/`. The former static editor assets are retained in the repository for compatibility and history, but its token-login page is no longer served.
+The deployed Google Apps Script source and maintenance instructions are in `_google-admin/`. The static GitHub-key editor uses `admin/key.html`, `admin/admin.js`, and `admin/admin.css`. Both editors publish to the same repository and reject stale branch changes.
