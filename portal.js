@@ -7,7 +7,7 @@
  const exit=document.createElement('button');exit.type='button';exit.className='portal-exit';exit.setAttribute('aria-label','Exit hidden portal theme');exit.title='Exit experiment';exit.innerHTML=irisIcon;toggle.after(exit);
  const note=document.createElement('span');note.className='portal-footer-note';note.textContent='Cake availability: unverified.';document.querySelector('footer')?.append(note);
  let clicks=[],overlay=null,paletteTimer=0,cleanupTimer=0,busy=false;
- // The grid is a viewport layer, not a cursor replacement or interactive element.
+ // The grid is a document background layer, not a cursor replacement or interactive element.
  const grid=document.createElement('div');grid.className='portal-grid-overlay';grid.setAttribute('aria-hidden','true');document.body.append(grid);
  let gridFrame=0,gridX=0,gridY=0;
  const clearGridLight=()=>{if(gridFrame){cancelAnimationFrame(gridFrame);gridFrame=0;}delete grid.dataset.lit;};
@@ -16,10 +16,12 @@
    gridX=e.clientX;gridY=e.clientY;
    if(!gridFrame)gridFrame=requestAnimationFrame(()=>{
      gridFrame=0;if(root.dataset.portal!=='on'||motion.matches)return;
-     grid.style.setProperty('--grid-x',gridX+'px');grid.style.setProperty('--grid-y',gridY+'px');grid.dataset.lit='true';
+     const rect=grid.getBoundingClientRect();
+     grid.style.setProperty('--grid-x',(gridX-rect.left)+'px');grid.style.setProperty('--grid-y',(gridY-rect.top)+'px');grid.dataset.lit='true';
    });
  };
  window.addEventListener('pointermove',moveGridLight,{passive:true});
+ window.addEventListener('scroll',()=>{if(grid.dataset.lit==='true')moveGridLight({pointerType:'mouse',clientX:gridX,clientY:gridY});},{passive:true});
  document.documentElement.addEventListener('pointerleave',clearGridLight,{passive:true});
  window.addEventListener('blur',clearGridLight);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearGridLight();});

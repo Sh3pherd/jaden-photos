@@ -3,12 +3,9 @@
  'use strict';
  const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const sky=document.createElement('div');sky.className='sky-background';sky.setAttribute('aria-hidden','true');
- const day=document.createElement('div');day.className='sky-day';
- for(let i=0;i<6;i++){const cloud=document.createElement('div');cloud.className='sky-cloud';day.append(cloud);}
- const canvas=document.createElement('canvas');canvas.className='sky-night';
- sky.append(day,canvas);document.body.prepend(sky);
- const ctx=canvas.getContext('2d');if(!ctx)return;
- let w=0,h=0,frame=0,last=0,stars=[],start=performance.now();
+ document.body.prepend(sky);
+ const bands=new Map();
+ let w=0,h=0,frame=0,last=0,ctx=null,stars=[],start=performance.now();
  const TAU=Math.PI*2;
  let seed=34787;
  function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
@@ -20,10 +17,43 @@
   {x:.78,y:.71,scale:.9,points:[[-.67,-.74],[-.29,-.28],[.03,.05],[.47,.44],[.82,.76],[-.69,.39],[.77,-.32]],links:[[0,1],[1,2],[2,3],[3,4],[5,2],[2,6]]}
  ];
  function resize(){
-  w=sky.clientWidth;h=sky.clientHeight;if(!w||!h)return;
+  w=sky.clientWidth;h=Math.max(1,window.innerHeight);
+  for(const band of bands.values())band.element.remove();
+  bands.clear();updateBands();
+ }
+ function bandAt(index){
+  const element=document.createElement('div');element.className='sky-band';
+  element.style.top=(index*h)+'px';element.style.height=h+'px';
+  const day=document.createElement('div');day.className='sky-day';
+  for(let i=0;i<6;i++){
+   const cloud=document.createElement('div');cloud.className='sky-cloud';
+   day.append(cloud);
+  }
+  element.append(day);sky.append(element);
+  seed=(34787+Math.imul(index,98731))>>>0;
+  const points=Array.from({length:Math.min(170,Math.max(52,Math.round(w*h/10500)))},()=>({x:random(),y:random(),r:.45+random()*.95,a:.16+random()*.45,p:random()*TAU,s:.35+random()*.9}));
+  return {element,points,index,context:null};
+ }
+ function nightCanvas(band){
+  if(band.context)return band.context;
+  const canvas=document.createElement('canvas');canvas.className='sky-night';
   const dpr=Math.min(window.devicePixelRatio||1,w<650?1.25:1.6);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  seed=34787;stars=Array.from({length:Math.min(170,Math.max(52,Math.round(w*h/10500)))},()=>({x:random(),y:random(),r:.45+random()*.95,a:.16+random()*.45,p:random()*TAU,s:.35+random()*.9}));
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);band.element.append(canvas);
+  const context=canvas.getContext('2d');if(context)context.setTransform(dpr,0,0,dpr,0,0);
+  band.context=context;return context;
+ }
+ function visibleRange(){
+  const y=Math.max(0,-sky.getBoundingClientRect().top);
+  return [Math.floor(y/h),Math.floor((y+h-1)/h)];
+ }
+ function updateBands(){
+  if(!w||!h)return false;
+  let changed=false;
+  const [first,last]=visibleRange(),max=Math.max(0,Math.ceil(sky.clientHeight/h)-1);
+  const lo=Math.max(0,Math.min(max,first-1)),hi=Math.min(max,last+1);
+  for(const [index,band] of bands)if(index<lo||index>hi){band.element.remove();bands.delete(index);changed=true;}
+  for(let i=lo;i<=hi;i++)if(!bands.has(i)){bands.set(i,bandAt(i));changed=true;}
+  return changed;
  }
  function dot(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
  function drawStars(t){
@@ -64,9 +94,16 @@
   const g=ctx.createLinearGradient(x-45,y-21,x,y);g.addColorStop(0,'rgba(205,235,255,0)');g.addColorStop(1,'rgba(205,235,255,'+a+')');
   ctx.strokeStyle=g;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(x-45,y-21);ctx.lineTo(x,y);ctx.stroke();
  }
- function draw(t,animated){
-  if(!w||!h)return;ctx.clearRect(0,0,w,h);drawStars(t);
-  if(animated){plane(t,7,.39,false);if(w>=800)plane(t,54,.78,true);drone(t,1,.64,.56);if(w>=800)drone(t,4,.32,.84);shootingStar(t);}
+ function draw(t,animated,includeNearby=false){
+  if(!w||!h)return;
+  const [first,last]=visibleRange();
+  for(const band of bands.values()){
+   if(!includeNearby&&(band.index<first||band.index>last))continue;
+   ctx=nightCanvas(band);if(!ctx)continue;
+   stars=band.points;const phase=band.index*19;
+   ctx.clearRect(0,0,w,h);drawStars(t+phase);
+   if(animated){plane(t+phase,7,.39,false);if(w>=800)plane(t+phase,54,.78,true);drone(t+phase,1,.64,.56);if(w>=800)drone(t+phase,4,.32,.84);shootingStar(t+phase);}
+  }
  }
  function isDark(){return root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);}
  function tick(now){frame=0;if(document.hidden||reduced.matches||!isDark())return;
@@ -77,10 +114,16 @@
   sky.toggleAttribute('data-paused',document.hidden);
   if(document.hidden||!isDark())return;
   if(!w||!h)resize();
-  if(reduced.matches)draw(0,false);
-  else{last=0;start=performance.now();draw(0,true);frame=requestAnimationFrame(tick);}
+  updateBands();
+  if(reduced.matches)draw(0,false,true);
+  else{last=0;start=performance.now();draw(0,true,true);frame=requestAnimationFrame(tick);}
  }
- window.addEventListener('resize',()=>{resize();if(isDark()&&reduced.matches)draw(0,false);},{passive:true});
+ function refreshScroll(force=false){
+  const changed=updateBands();if((changed||force)&&isDark()&&!document.hidden)draw(reduced.matches?0:(performance.now()-start)/1000,!reduced.matches,true);
+ }
+ window.addEventListener('scroll',()=>refreshScroll(),{passive:true});
+ window.addEventListener('resize',()=>{resize();refreshScroll(true);},{passive:true});
+ if(typeof ResizeObserver==='function')new ResizeObserver(()=>refreshScroll()).observe(document.body);
  document.addEventListener('visibilitychange',sync);
  if(reduced.addEventListener)reduced.addEventListener('change',sync);else reduced.addListener(sync);
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
