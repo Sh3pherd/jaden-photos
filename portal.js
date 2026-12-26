@@ -7,6 +7,24 @@
  const exit=document.createElement('button');exit.type='button';exit.className='portal-exit';exit.setAttribute('aria-label','Exit hidden portal theme');exit.title='Exit experiment';exit.innerHTML=irisIcon;toggle.after(exit);
  const note=document.createElement('span');note.className='portal-footer-note';note.textContent='Cake availability: unverified.';document.querySelector('footer')?.append(note);
  let clicks=[],overlay=null,paletteTimer=0,cleanupTimer=0,busy=false;
+ // The grid is a viewport layer, not a cursor replacement or interactive element.
+ const grid=document.createElement('div');grid.className='portal-grid-overlay';grid.setAttribute('aria-hidden','true');document.body.append(grid);
+ let gridFrame=0,gridX=0,gridY=0;
+ const clearGridLight=()=>{if(gridFrame){cancelAnimationFrame(gridFrame);gridFrame=0;}delete grid.dataset.lit;};
+ const moveGridLight=e=>{
+   if(root.dataset.portal!=='on'||motion.matches||(e.pointerType!=='mouse'&&e.pointerType!=='pen'))return;
+   gridX=e.clientX;gridY=e.clientY;
+   if(!gridFrame)gridFrame=requestAnimationFrame(()=>{
+     gridFrame=0;if(root.dataset.portal!=='on'||motion.matches)return;
+     grid.style.setProperty('--grid-x',gridX+'px');grid.style.setProperty('--grid-y',gridY+'px');grid.dataset.lit='true';
+   });
+ };
+ window.addEventListener('pointermove',moveGridLight,{passive:true});
+ document.documentElement.addEventListener('pointerleave',clearGridLight,{passive:true});
+ window.addEventListener('blur',clearGridLight);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearGridLight();});
+ if(motion.addEventListener)motion.addEventListener('change',clearGridLight);else motion.addListener(clearGridLight);
+
  const paintActionLabels=()=>{
    document.querySelectorAll('.btn,.btn-link,.btn-submit,.nav-links a[aria-current],.gallery-index a').forEach(el=>{
      for(const child of [...el.childNodes]){
@@ -18,7 +36,7 @@
  };
  document.addEventListener('gallery:ready',()=>{if(root.dataset.portal==='on')paintActionLabels();});
  const setPalette=enabled=>{
-   if(enabled){root.dataset.portal='on';paintActionLabels();}else delete root.dataset.portal;
+   if(enabled){root.dataset.portal='on';paintActionLabels();}else{delete root.dataset.portal;clearGridLight();}
    const meta=document.querySelector('meta[name="theme-color"]');
    if(meta)meta.content=enabled?(root.dataset.theme==='light'?'#f1f3f5':'#141c24'):(root.dataset.theme==='light'?'#eaf7ff':'#0a1a28');
  };

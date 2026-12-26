@@ -62,3 +62,26 @@
   background-image:linear-gradient(105deg,#542503,#8b3800);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
  }
 }
+
+/* Reflective silver grid, exclusive to the hidden Portal palette.
+   Fixed to the viewport and deliberately non-interactive. */
+.portal-grid-overlay{
+ position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden;
+ visibility:hidden;opacity:0;transition:opacity .32s ease,visibility .32s;
+ --grid-cell:52px;--grid-x:50vw;--grid-y:50vh;--grid-base:rgba(188,207,219,.14);--grid-silver:rgba(239,249,255,.72);--grid-edge:rgba(149,178,196,.34);
+}
+:root[data-portal="on"] .portal-grid-overlay{visibility:visible;opacity:1}
+:root[data-theme="light"] .portal-grid-overlay{--grid-base:rgba(75,96,110,.13);--grid-silver:rgba(106,131,149,.65);--grid-edge:rgba(230,244,252,.85)}
+.portal-grid-overlay::before,.portal-grid-overlay::after{content:"";position:absolute;inset:0;pointer-events:none;background-size:var(--grid-cell) var(--grid-cell);background-position:0 0}
+.portal-grid-overlay::before{background-image:linear-gradient(to right,var(--grid-base) 0 1px,transparent 1px),linear-gradient(to bottom,var(--grid-base) 0 1px,transparent 1px)}
+.portal-grid-overlay::after{opacity:0;transition:opacity .24s ease}
+@supports((mask-image:radial-gradient(circle,#000,transparent)) or (-webkit-mask-image:radial-gradient(circle,#000,transparent))){
+ .portal-grid-overlay::after{
+  background-image:linear-gradient(to right,var(--grid-silver) 0 1px,var(--grid-edge) 1px 2px,transparent 2px),linear-gradient(to bottom,var(--grid-silver) 0 1px,var(--grid-edge) 1px 2px,transparent 2px);
+  -webkit-mask-image:radial-gradient(circle 260px at var(--grid-x) var(--grid-y),#000 0%,rgba(0,0,0,.85) 15%,rgba(0,0,0,.35) 47%,transparent 100%);
+  mask-image:radial-gradient(circle 260px at var(--grid-x) var(--grid-y),#000 0%,rgba(0,0,0,.85) 15%,rgba(0,0,0,.35) 47%,transparent 100%);
+ }
+ :root[data-portal="on"] .portal-grid-overlay[data-lit="true"]::after{opacity:.9}
+}
+@media(max-width:600px){.portal-grid-overlay{--grid-cell:40px}}
+@media(prefers-reduced-motion:reduce){.portal-grid-overlay,.portal-grid-overlay::after{transition:none}.portal-grid-overlay::after{display:none}}
