@@ -7,8 +7,18 @@
  const exit=document.createElement('button');exit.type='button';exit.className='portal-exit';exit.setAttribute('aria-label','Exit hidden portal theme');exit.title='Exit experiment';exit.innerHTML=irisIcon;toggle.after(exit);
  const note=document.createElement('span');note.className='portal-footer-note';note.textContent='Cake availability: unverified.';document.querySelector('footer')?.append(note);
  let clicks=[],overlay=null,paletteTimer=0,cleanupTimer=0,busy=false;
+ const paintActionLabels=()=>{
+   document.querySelectorAll('.btn,.btn-link,.btn-submit,.nav-links a[aria-current],.gallery-index a').forEach(el=>{
+     for(const child of [...el.childNodes]){
+       if(child.nodeType===3&&child.textContent.trim()){
+         const span=document.createElement('span');span.className='portal-action-label';span.textContent=child.textContent;child.replaceWith(span);
+       }
+     }
+   });
+ };
+ document.addEventListener('gallery:ready',()=>{if(root.dataset.portal==='on')paintActionLabels();});
  const setPalette=enabled=>{
-   if(enabled)root.dataset.portal='on';else delete root.dataset.portal;
+   if(enabled){root.dataset.portal='on';paintActionLabels();}else delete root.dataset.portal;
    const meta=document.querySelector('meta[name="theme-color"]');
    if(meta)meta.content=enabled?(root.dataset.theme==='light'?'#f1f3f5':'#141c24'):(root.dataset.theme==='light'?'#eaf7ff':'#0a1a28');
  };
@@ -17,16 +27,16 @@
  const makeOverlay=ending=>{
    const node=document.createElement('div');node.className='portal-transition'+(ending?' portal-ending':'');node.setAttribute('aria-hidden','true');
    const blades=Array.from({length:6},(_,i)=>'<g transform="rotate('+(i*60)+' 120 120)"><path class="iris-blade" d="M120 22 A98 98 0 0 1 205 71 L120 123 L35 71 Q78 22 120 22Z"/></g>').join('');
-   node.innerHTML='<div class="portal-stage"><div class="portal-ring blue"></div><div class="portal-ring orange"></div><div class="portal-iris"><span class="portal-cube">♡</span><svg viewBox="0 0 240 240" aria-hidden="true"><defs><clipPath id="portal-iris-clip"><circle cx="120" cy="120" r="99"/></clipPath></defs><g clip-path="url(#portal-iris-clip)">'+blades+'</g><circle class="iris-rim" cx="120" cy="120" r="111"/><circle class="iris-rim-inner" cx="120" cy="120" r="102"/></svg></div><p class="portal-welcome">Welcome, test subject.</p></div>';
+   node.innerHTML='<div class="portal-stage"><div class="portal-ring blue"></div><div class="portal-ring orange"></div><div class="portal-iris"><span class="portal-cube">♡</span><svg viewBox="0 0 240 240" aria-hidden="true"><defs><clipPath id="portal-iris-clip"><circle cx="120" cy="120" r="99"/></clipPath></defs><g clip-path="url(#portal-iris-clip)">'+blades+'</g><circle class="iris-rim" cx="120" cy="120" r="111"/><circle class="iris-rim-inner" cx="120" cy="120" r="102"/></svg></div><p class="portal-welcome">'+(ending?'Test complete.<span>Returning to normal operation.</span>':'Welcome, test subject.')+'</p></div>';
    document.body.append(node);return node;
  };
  const removeOverlay=()=>{clearTimeout(paletteTimer);clearTimeout(cleanupTimer);overlay?.remove();overlay=null;busy=false;};
  const transition=enabled=>{
    if(busy)return;
    busy=true;save(enabled);overlay=makeOverlay(!enabled);
-   if(motion.matches){setPalette(enabled);cleanupTimer=setTimeout(removeOverlay,800);return;}
-   paletteTimer=setTimeout(()=>setPalette(enabled),enabled?800:350);
-   cleanupTimer=setTimeout(removeOverlay,enabled?2920:900);
+   if(motion.matches){setPalette(enabled);cleanupTimer=setTimeout(removeOverlay,enabled?1000:1700);return;}
+   paletteTimer=setTimeout(()=>setPalette(enabled),enabled?800:1000);
+   cleanupTimer=setTimeout(removeOverlay,enabled?2920:2250);
  };
  exit.addEventListener('click',()=>{resetClicks();transition(false);toggle.focus({preventScroll:true});});
  window.JadenPortal={themeClick(){

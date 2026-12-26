@@ -29,9 +29,36 @@
 @keyframes portal-blade-open{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-85px) rotate(-32deg)}}
 @keyframes portal-cube-reveal{from{opacity:0}to{opacity:1}}
 @keyframes portal-ring-reveal{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:scale(1)}}
-.portal-transition.portal-ending{animation:portal-veil .85s ease both}
-.portal-ending .portal-iris .iris-blade{animation:portal-blade-open .48s ease reverse both}
+.portal-transition.portal-ending{animation:portal-veil 2.2s ease both}
+.portal-ending .portal-iris .iris-blade{animation:portal-blade-open .68s .3s ease reverse both}
 .portal-ending .portal-cube,.portal-ending .portal-ring{animation:none;opacity:1}
-.portal-ending .portal-welcome{display:none}
+.portal-ending .portal-welcome{display:block;animation:portal-cube-reveal .35s .12s ease both}.portal-welcome span{display:block;font-size:.85em;margin-top:.25rem}
 @media(max-width:360px){.portal-exit{width:38px;min-width:38px}}
 @media(prefers-reduced-motion:reduce){.portal-transition,.portal-transition.portal-ending{animation:none;opacity:1}.portal-iris .iris-blade,.portal-ending .portal-iris .iris-blade{animation:none;transform:translateY(-85px) rotate(-32deg)}.portal-cube,.portal-welcome,.portal-transition .portal-ring{animation:none;opacity:1;transform:none}}
+
+/* Warm spectral lettering, exclusive to the hidden theme. */
+:root[data-portal="on"][data-theme="dark"]{--portal-orange-start:#ffdda3;--portal-orange-end:#ffa03d;--text:#ffca83;--mist:#ffc48a;--sky:#ffb85e;--stat:#ffad58;--overlay-text:#ffd294;--overlay-muted:#ffbe7c}
+:root[data-portal="on"][data-theme="light"]{--portal-orange-start:#843b08;--portal-orange-end:#b44c06;--text:#853d0b;--mist:#97450e;--sky:#a14408;--stat:#a14408;--overlay-text:#ffd294;--overlay-muted:#ffbe7c}
+:root[data-portal="on"] :is(h1,h2,h3,h4,h5,h6,p,dt,dd,label,.work-title,.work-cat,.stat-val,.stat-label,.service-name,.service-desc,.photo-card-title,.photo-card-meta,.shoot-label-text,.shoot-desc,.label,.eyebrow,.portal-footer-note,.form-status,footer>span,footer>p){color:var(--text)}
+:root[data-portal="on"] :is(nav a,footer a,.text-link,.gallery-index a){color:var(--sky)}
+:root[data-portal="on"] :is(.btn,.btn-link,.btn-submit,.nav-links a[aria-current],.gallery-index a[aria-current]){color:#5b2c0b}
+:root[data-portal="on"] :is(input,textarea,select){color:var(--text)}
+:root[data-portal="on"] :is(input,textarea)::placeholder{color:var(--mist);opacity:1}
+:root[data-portal="on"] .work-overlay{--portal-orange-start:#ffdda3;--portal-orange-end:#ffa03d}
+@supports((background-clip:text) or (-webkit-background-clip:text)){
+ :root[data-portal="on"] :is(h1,h2,h3,h4,h5,h6,p,dt,dd,label,.work-title,.work-cat,.stat-val,.stat-label,.service-name,.service-desc,.photo-card-title,.photo-card-meta,.shoot-label-text,.shoot-desc,.label,.eyebrow,.portal-footer-note,.form-status,footer>span,footer>p,.nav-logo,footer a,.text-link,.nav-links a:not([aria-current]),.gallery-index a:not([aria-current])){
+  background-image:linear-gradient(105deg,var(--portal-orange-start),var(--portal-orange-end));background-color:transparent;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ }
+ /* Children inherit a painted gradient, not an alternate final-word color. */
+ :root[data-portal="on"] :is(h1,h2,h3,h4,h5,h6) em{color:inherit;-webkit-text-fill-color:transparent}
+ /* A dark warm fallback stays readable on bright action-button backgrounds. */
+ :root[data-portal="on"] :is(.btn,.btn-link,.btn-submit,.nav-links a[aria-current],.gallery-index a[aria-current]){-webkit-text-fill-color:#5b2c0b}
+ .portal-welcome{background-image:linear-gradient(105deg,#ffdda3 25%,#ffa03d 75%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+}
+.portal-welcome{color:#ffc27c}
+
+@supports((background-clip:text) or (-webkit-background-clip:text)){
+ :root[data-portal="on"] :is(.btn,.btn-link,.btn-submit,.nav-links a[aria-current],.gallery-index a[aria-current]) .portal-action-label{
+  background-image:linear-gradient(105deg,#542503,#8b3800);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ }
+}
