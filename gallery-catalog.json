@@ -189,19 +189,30 @@
       "name": "A Matter of Time",
       "subtitle": "Shutter Speed Study",
       "description": "Two photographs of the same subject, taken at different shutter speeds.",
-      "photos": [],
+      "photos": [
+        {
+          "path": "galleries/a-matter-of-time/IMG_0022.jpg",
+          "title": "A faster shutter speed",
+          "meta": "For an assignment"
+        },
+        {
+          "path": "galleries/a-matter-of-time/IMG_0024.jpg",
+          "title": "A slower shutter speed",
+          "meta": "For an assignment"
+        }
+      ],
       "project": {
         "kind": "time",
-        "overview": "",
-        "techniques1": "",
-        "techniques2": "",
-        "aircraft": "",
-        "date": "",
-        "location": "",
-        "duration": "",
-        "altitude": "",
-        "interest": "",
-        "reflection": ""
+        "overview": "This project was to show how shutter speed affects photos.",
+        "techniques1": "1/200, ƒ1.7, iso 100",
+        "techniques2": "1/3, ƒ18, iso 100",
+        "aircraft": "DJI mini 4 pro",
+        "date": "Dec 21",
+        "location": "Valley View RD",
+        "duration": "10 mins",
+        "altitude": "300 ft",
+        "interest": "It shows the effect shutter speed has on a photo",
+        "reflection": "Because the sun was out I found it challenging to lower my shutter that slow, I had to make a pinhole attachment to complete the assignment"
       }
     }
   ],
