@@ -7,10 +7,10 @@
     const mode=override||device(), next=mode==='light'?'dark':'light';root.dataset.theme=mode;
     const label='Switch to '+next+' mode'+(override&&next===device()?' (follow device setting)':'');
     if(theme){theme.setAttribute('aria-label',label);theme.title=label;}
-    const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=mode==='light'?'#eaf7ff':'#0a1a28';
+    const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=root.dataset.portal==='on'?(mode==='light'?'#f1f3f5':'#141c24'):(mode==='light'?'#eaf7ff':'#0a1a28');
   };
   apply();const change=()=>apply();if(system.addEventListener)system.addEventListener('change',change);else system.addListener(change);
-  theme?.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';override=next===device()?null:next;try{if(override)localStorage.setItem(key,override);else localStorage.removeItem(key);}catch(_){}apply();});
+  theme?.addEventListener('click',()=>{if(window.JadenPortal?.themeClick())return;const next=root.dataset.theme==='light'?'dark':'light';override=next===device()?null:next;try{if(override)localStorage.setItem(key,override);else localStorage.removeItem(key);}catch(_){}apply();});
   addEventListener('storage',e=>{if(e.key===key||e.key===null){override=e.newValue==='dark'||e.newValue==='light'?e.newValue:null;apply();}});
   const button = document.getElementById('mb'), links = document.getElementById('nl');
   const setMenu = (open) => { links.classList.toggle('active', open); button.setAttribute('aria-expanded', String(open)); };
