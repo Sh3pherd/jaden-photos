@@ -27,3 +27,5 @@ dialog{width:min(95%,580px);padding:1.5rem;background:var(--surface);border:1px 
 @media(max-width:700px){.session{display:block}.session .actions{margin-top:.8rem}.layout{grid-template-columns:1fr}.sidebar{display:flex;flex-wrap:wrap;gap:.4rem}.sidebar h2,.sidebar p{width:100%}.sidebar button{width:auto;flex:1 0 130px}.featured-row{grid-template-columns:1fr}.featured-row img{max-width:260px}.tabs button{flex-grow:1}}
 
 .sign-in-options{display:grid;gap:1rem;margin:1.25rem 0}.sign-in-option{padding:1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.sign-in-option .hint{margin:.5rem 0 .85rem}.sign-in-option .hint:last-child{margin-bottom:0}.sign-in-button{display:inline-block;min-height:44px;padding:.75rem 1rem;border-radius:10px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none}.sign-in-button.google{background:#fff;color:#183047}.sign-in-button:hover{text-decoration:underline}
+
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eaf7ff;--surface:#fff;--line:#b8d7ea;--text:#0f3550;--muted:#405f78;--sky:#14669b}button.danger{color:#a32929;border-color:#b85c5c}}

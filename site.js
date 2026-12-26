@@ -1,17 +1,17 @@
 (() => {
   const root = document.documentElement, theme = document.getElementById('theme-toggle');
-  const apply = (mode) => {
-    root.dataset.theme = mode;
-    const label = 'Switch to ' + (mode === 'light' ? 'dark' : 'light') + ' mode';
-    theme.setAttribute('aria-label', label);
-    theme.title = label;
-    document.querySelector('meta[name="theme-color"]').content = mode === 'light' ? '#eaf7ff' : '#0a1a28';
+  const system=matchMedia('(prefers-color-scheme: dark)'), key='jaden-theme-preference';
+  let override=null;try{const saved=localStorage.getItem(key);if(saved==='light'||saved==='dark')override=saved;}catch(_){}
+  const device=()=>system.matches?'dark':'light';
+  const apply=()=>{
+    const mode=override||device(), next=mode==='light'?'dark':'light';root.dataset.theme=mode;
+    const label='Switch to '+next+' mode'+(override&&next===device()?' (follow device setting)':'');
+    if(theme){theme.setAttribute('aria-label',label);theme.title=label;}
+    const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=mode==='light'?'#eaf7ff':'#0a1a28';
   };
-  apply(root.dataset.theme || 'dark');
-  theme.addEventListener('click', () => {
-    const mode = root.dataset.theme === 'light' ? 'dark' : 'light';
-    apply(mode); try { localStorage.setItem('jaden-theme', mode); } catch (_) {}
-  });
+  apply();const change=()=>apply();if(system.addEventListener)system.addEventListener('change',change);else system.addListener(change);
+  theme?.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';override=next===device()?null:next;try{if(override)localStorage.setItem(key,override);else localStorage.removeItem(key);}catch(_){}apply();});
+  addEventListener('storage',e=>{if(e.key===key||e.key===null){override=e.newValue==='dark'||e.newValue==='light'?e.newValue:null;apply();}});
   const button = document.getElementById('mb'), links = document.getElementById('nl');
   const setMenu = (open) => { links.classList.toggle('active', open); button.setAttribute('aria-expanded', String(open)); };
   button.addEventListener('click', () => setMenu(!links.classList.contains('active')));

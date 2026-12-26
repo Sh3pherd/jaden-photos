@@ -43,7 +43,7 @@ function mergeFolderUploads(){
  const used=new Set(groups().flatMap(g=>g.photos.map(p=>p.path))), hidden=new Set(catalog.hidden||[]);
  for(const path of [...originalPaths].sort()){
   const parts=path.split('/');if(parts[0]!=='galleries'||parts.length<3||!safeImagePath(path)||used.has(path)||hidden.has(path))continue;
-  const g=group(parts[1]);if(g){g.photos.push({path,title:titleFor(path),meta:''});used.add(path);}
+  const g=group(parts[1]);if(g&&g.photos.length<JadenProjects.limit(g)){g.photos.push({path,title:titleFor(path),meta:''});used.add(path);}
  }
 }
 $('login-form').addEventListener('submit',async e=>{
@@ -103,22 +103,27 @@ function renderGalleries(){
   const down=button('Gallery ↓',()=>{[catalog.galleries[i+1],catalog.galleries[i]]=[g,catalog.galleries[i+1]];markCatalog();render();});down.disabled=i===catalog.galleries.length-1;
   ops.append(up,down,button('Remove gallery',()=>{if(!confirm('Hide this collection and its photos? Original photo files will remain in GitHub.'))return;for(const p of [...g.photos])removePhoto(g,p,false);catalog.galleries.splice(i,1);selected=groups()[0]?.slug;markCatalog();render();},'danger'));content.append(ops);
  }
+ if(g.project){
+  const project=elem('div','edit-block');project.append(elem('h3','','Project write-up'),elem('p','hint',g.project.kind==='nadir'?'Upload five photographs; the first is featured. Reorder them as needed.':'Upload two photographs of the same subject at different shutter speeds.'));
+  for(const [key,label] of JadenProjects.fields(g))project.append(field(label,g.project[key],v=>{g.project[key]=v;markCatalog();},{long:!['aircraft','date','location','duration','altitude','angle','composition','lighting','subject'].includes(key)}));
+  content.append(project);
+ }
  const upload=elem('div','upload'),label=elem('label','','Add photos to '+g.name);label.htmlFor='photo-upload';
- const picker=elem('input');picker.id='photo-upload';picker.type='file';picker.multiple=true;picker.accept='image/jpeg,image/png,image/webp,image/gif,image/avif';picker.addEventListener('change',()=>{addPhotos(g,[...picker.files]);picker.value='';});
+ const picker=elem('input');picker.id='photo-upload';picker.type='file';picker.multiple=true;picker.disabled=g.photos.length>=JadenProjects.limit(g);picker.accept='image/jpeg,image/png,image/webp,image/gif,image/avif';picker.addEventListener('change',()=>{addPhotos(g,[...picker.files]);picker.value='';});
  upload.append(label,picker,elem('p','hint','JPEG, PNG and WebP are resized (max 2000 px) and stripped of source metadata. JPEGs receive copyright information. GIF/AVIF are kept as supplied; use a prepared JPEG for privacy. Up to 8 MB each; keep originals separately.'));content.append(upload);
  if(!g.photos.length)content.append(elem('p','empty','No photos in this collection yet.'));
  const grid=elem('div','grid');
  g.photos.forEach((photo,i)=>{
-  const card=elem('article','photo'),img=elem('img');img.src=thumbnail(photo.path);img.alt=photo.title||titleFor(photo.path);img.loading='lazy';
-  const inner=elem('div','photo-body');inner.append(elem('p','file',photo.path),field('Caption / alt text',photo.title,v=>{photo.title=v;img.alt=v;markCatalog();}),field('Subtitle',photo.meta,v=>{photo.meta=v;markCatalog();}));
-  const move=field('Move to gallery',g.slug,v=>{if(v===g.slug)return;const target=group(v);if(!target)return;g.photos.splice(i,1);target.photos.push(photo);markCatalog();render();},{choices:groups().map(x=>({value:x.slug,label:x.name}))});inner.append(move);
+  const card=elem('article','photo'),img=elem('img');img.src=thumbnail(photo.path);img.alt=photo.meta||photo.title||titleFor(photo.path);img.loading='lazy';
+  const inner=elem('div','photo-body');inner.append(elem('p','file',photo.path),field('Caption / alt text',photo.title,v=>{photo.title=v;img.alt=v;markCatalog();}),field('Description',photo.meta,v=>{photo.meta=v;markCatalog();},{long:true}));
+  const move=field('Move to gallery',g.slug,v=>{if(v===g.slug)return;const target=group(v);if(!target)return;if(target.photos.length>=JadenProjects.limit(target)){status('That project already has its required number of photos.','error');render();return;}g.photos.splice(i,1);target.photos.push(photo);markCatalog();render();},{choices:groups().map(x=>({value:x.slug,label:x.name}))});inner.append(move);
   const row=elem('div','actions');
   const up=button('↑',()=>{[g.photos[i-1],g.photos[i]]=[photo,g.photos[i-1]];markCatalog();render();});up.disabled=i===0;up.setAttribute('aria-label','Move photo earlier');
   const down=button('↓',()=>{[g.photos[i+1],g.photos[i]]=[photo,g.photos[i+1]];markCatalog();render();});down.disabled=i===g.photos.length-1;down.setAttribute('aria-label','Move photo later');
   row.append(up,down,button('Remove',()=>{if(confirm('Remove this photo from the gallery? The original file is not deleted.'))removePhoto(g,photo);},'danger'));inner.append(row);card.append(img,inner);grid.append(card);
  });content.append(grid);
  const restorable=catalog.hidden.filter(p=>originalPaths.has(p)&&safeImagePath(p));
- if(restorable.length){const select=elem('select');select.setAttribute('aria-label','Hidden photo to restore');for(const p of restorable){const opt=elem('option','',p);opt.value=p;select.append(opt);}const wrap=elem('div','edit-block');wrap.append(elem('h3','','Restore a hidden photo'),select,button('Restore to this gallery',()=>{const path=select.value;catalog.hidden=catalog.hidden.filter(p=>p!==path);g.photos.push({path,title:titleFor(path),meta:''});markCatalog();render();}));content.append(wrap);}
+ if(restorable.length){const select=elem('select');select.setAttribute('aria-label','Hidden photo to restore');for(const p of restorable){const opt=elem('option','',p);opt.value=p;select.append(opt);}const wrap=elem('div','edit-block');wrap.append(elem('h3','','Restore a hidden photo'),select,button('Restore to this gallery',()=>{if(g.photos.length>=JadenProjects.limit(g)){status('This project already has its required number of photos.','error');return;}const path=select.value;catalog.hidden=catalog.hidden.filter(p=>p!==path);g.photos.push({path,title:titleFor(path),meta:''});markCatalog();render();}));content.append(wrap);}
  layout.append(side,content);nodes.workspace.replaceChildren(layout);
 }
 function removePhoto(g,photo,rerender=true){
@@ -160,6 +165,7 @@ async function addPhotos(g,files){
  const used=new Set([...originalPaths,...pending.keys()]);let total=[...pending.values()].reduce((n,p)=>n+p.file.size,0),added=0,skipped=[];
  try{for(const input of files){
   let file=input;
+  if(g.photos.length>=JadenProjects.limit(g)){skipped.push(file.name);continue;}
   if(!imageExt.test(file.name)||!file.type.startsWith('image/')||!file.size||file.size>maxFile ){skipped.push(file.name);continue;}
   try{file=await prepareUpload(file)}catch(_){skipped.push(file.name);continue;}
   if(file.size>maxFile||total+file.size>maxTotal){skipped.push(file.name);continue;}
@@ -192,7 +198,7 @@ function renderText(){
   bindText(box,p,'#services .service-name','Service name');bindText(box,p,'#services .service-desc','Service description',true);bindHeading(box,p,'#contact .contact-title','Contact heading');bindText(box,p,'#contact .contact-sub','Contact information',true);
  }else if(p==='works.html'){bindHeading(box,p,'.intro-title','Gallery headline');bindText(box,p,'.intro-text','Gallery introduction',true);}
  else if(p==='contact.html'){
-  bindHeading(box,p,'.hero-title','Contact headline');bindText(box,p,'.hero-sub','Contact introduction',true);
+  bindHeading(box,p,'.hero-title','Contact headline');bindText(box,p,'.hero-sub','Contact introduction',true);bindText(box,p,'#about-me h2','About me heading');bindText(box,p,'#about-me .about-me-copy','About me paragraph',true);
   for(const [i,card] of [...docs.get(p).querySelectorAll('#pricing .service-card')].entries()){
    const sub=elem('div','edit-block');sub.append(elem('h3','','Pricing card '+(i+1)));
    for(const [sel,label,long] of [['.service-name','Service title',false],['.price-label','Price / quote label',false],['.service-desc','Pricing description',true]]){const node=card.querySelector(sel);if(node)sub.append(field(label,node.textContent,v=>{node.textContent=v;markPage(p);},{long}));}box.append(sub);
@@ -228,10 +234,11 @@ function syncStaticGallery(){
   if(i)main.append(node('div','shoot-divider'));
   const sect=node('section','gallery-section');sect.id=g.slug;sect.dataset.uploadGallery=g.slug;
   const label=node('div','shoot-label'),txt=node('div','shoot-label-text');txt.append(node('h3','',g.name),node('p','',g.subtitle));label.append(node('div','shoot-label-num',String(i+1).padStart(2,'0')),txt);
-  sect.append(label,node('p','shoot-desc',g.description));if(!g.photos.length)sect.append(node('p','gallery-empty','Photos coming soon.'));
+  sect.append(label,node('p','shoot-desc',g.description));if(g.project){sect.classList.add('project-section');const body=node('div');body.innerHTML=JadenProjects.html(g);sect.append(...body.children);main.append(sect);return;}if(!g.photos.length)sect.append(node('p','gallery-empty','Photos coming soon.'));
   const grid=node('div','photo-grid');grid.append(...g.photos.filter(p=>safeImagePath(p.path)).map(photoCard));sect.append(grid);main.append(sect);
  });
  dirtyPages.add('works.html');
+ const aerial=catalog.services.find(g=>g.slug==='the-world-from-above'&&g.project);const target=docs.get('photography.html').querySelector('[data-upload-gallery="the-world-from-above"] [data-project-content]');if(aerial&&target){target.innerHTML=JadenProjects.html(aerial);dirtyPages.add('photography.html');}
 }
 function changedFiles(){
  const result=new Map();

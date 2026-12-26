@@ -9,23 +9,23 @@
       "photos": [
         {
           "path": "1.jpg",
-          "title": "On the deck",
-          "meta": "Portrait"
+          "title": "Out to sea",
+          "meta": "A portrait on the ship’s deck, with blue water stretching behind."
         },
         {
           "path": "2.jpg",
-          "title": "At the wheel",
-          "meta": "Portrait"
+          "title": "At the helm",
+          "meta": "A portrait beside the ship’s wooden wheel and rigging."
         },
         {
           "path": "4.jpg",
           "title": "Resting by the rail",
-          "meta": "Portrait"
+          "meta": "A quiet portrait against the railing beneath a cloudy sky."
         },
         {
           "path": "6.jpg",
-          "title": "At sea",
-          "meta": "Portrait"
+          "title": "Sun and sea",
+          "meta": "A seated portrait in sunlight with blue water and a distant hillside."
         }
       ]
     },
@@ -37,18 +37,18 @@
       "photos": [
         {
           "path": "28.jpg",
-          "title": "Kitty",
-          "meta": "Pet portrait"
+          "title": "Taking it easy",
+          "meta": "A gray and white cat rests on its side in a pink harness."
         },
         {
           "path": "30.jpg",
-          "title": "Kitty under the couch",
-          "meta": "Candid"
+          "title": "Under the couch",
+          "meta": "A gray and white cat peers out just above the carpet."
         },
         {
           "path": "31.jpg",
-          "title": "Kitty",
-          "meta": "Pet portrait"
+          "title": "Curious eyes",
+          "meta": "A gray and white cat looks toward the camera."
         }
       ]
     },
@@ -60,38 +60,38 @@
       "photos": [
         {
           "path": "24.jpg",
-          "title": "Forest floor",
-          "meta": "Nature"
+          "title": "Life on the forest floor",
+          "meta": "Green leaves grow around a fallen branch on the woodland floor."
         },
         {
           "path": "25.jpg",
-          "title": "Spring growth",
-          "meta": "Nature"
+          "title": "First bloom",
+          "meta": "A small white flower emerges from leaf litter beside a tree."
         },
         {
           "path": "26.jpg",
           "title": "Jack-in-the-pulpit",
-          "meta": "Nature"
+          "meta": "A slender green woodland plant rises through dry leaves."
         },
         {
           "path": "27.jpg",
-          "title": "Ferns",
-          "meta": "Nature"
+          "title": "Unfurling",
+          "meta": "Young fern fronds curl upward from the forest floor."
         },
         {
           "path": "7.jpg",
-          "title": "Pink flowers",
-          "meta": "Nature"
+          "title": "In full bloom",
+          "meta": "Bright pink blossoms nestled among green leaves."
         },
         {
           "path": "8.jpg",
-          "title": "Lizard",
-          "meta": "Wildlife"
+          "title": "Among the leaves",
+          "meta": "A small lizard pauses on a broad green leaf."
         },
         {
           "path": "9.jpg",
-          "title": "Duck",
-          "meta": "Wildlife"
+          "title": "Hidden in plain sight",
+          "meta": "A duck blends into the fallen leaves on the forest floor."
         }
       ]
     },
@@ -103,13 +103,13 @@
       "photos": [
         {
           "path": "17.jpg",
-          "title": "Shell study",
-          "meta": "Fine art"
+          "title": "An open shell",
+          "meta": "A small open shell rests on rough, cracked rock."
         },
         {
           "path": "19.jpg",
           "title": "The Weight of Silence",
-          "meta": "Fine art"
+          "meta": "A close-up of a mushroom rising from green grass."
         }
       ]
     },
@@ -120,24 +120,19 @@
       "description": "People and places photographed out on the water.",
       "photos": [
         {
-          "path": "20.jpg",
-          "title": "By the rail",
-          "meta": "Portrait"
-        },
-        {
           "path": "21.jpg",
-          "title": "Sails and sky",
-          "meta": "Travel"
+          "title": "Beneath the sails",
+          "meta": "A portrait beneath the towering sails and rigging."
         },
         {
           "path": "22.jpg",
-          "title": "On the deck",
-          "meta": "Portrait"
+          "title": "Between the rails",
+          "meta": "A portrait framed by the white railings of the ship."
         },
         {
           "path": "23.jpg",
-          "title": "At sea",
-          "meta": "Portrait"
+          "title": "Across the deck",
+          "meta": "A distant portrait framed by the ship’s railing and cloudy sky."
         }
       ]
     },
@@ -149,23 +144,23 @@
       "photos": [
         {
           "path": "32.jpg",
-          "title": "Aurora over the lake",
-          "meta": "Night photography"
+          "title": "A green horizon",
+          "meta": "Green aurora glows above dark water and distant lights."
         },
         {
           "path": "33.jpg",
-          "title": "Looking up",
-          "meta": "Night photography"
+          "title": "A sky full of color",
+          "meta": "Red and green aurora frames the silhouettes of bare trees."
         },
         {
           "path": "34.jpg",
-          "title": "Lights and color",
-          "meta": "Night photography"
+          "title": "Lights above and below",
+          "meta": "Red and green aurora shines above a row of warm string lights."
         },
         {
           "path": "35.jpg",
-          "title": "Color in the sky",
-          "meta": "Night photography"
+          "title": "Aurora through the trees",
+          "meta": "Bands of red and green light glow behind dark trees."
         }
       ]
     },
@@ -177,8 +172,8 @@
       "photos": [
         {
           "path": "13.jpg",
-          "title": "Forest and water",
-          "meta": "Landscape"
+          "title": "Beyond the treetops",
+          "meta": "A wide panorama of forest beneath a cloudy sky."
         }
       ]
     },
@@ -188,6 +183,26 @@
       "subtitle": "Sports & Action",
       "description": "Sports, racing and anything else that doesn’t stand still.",
       "photos": []
+    },
+    {
+      "slug": "a-matter-of-time",
+      "name": "A Matter of Time",
+      "subtitle": "Shutter Speed Study",
+      "description": "Two photographs of the same subject, taken at different shutter speeds.",
+      "photos": [],
+      "project": {
+        "kind": "time",
+        "overview": "",
+        "techniques1": "",
+        "techniques2": "",
+        "aircraft": "",
+        "date": "",
+        "location": "",
+        "duration": "",
+        "altitude": "",
+        "interest": "",
+        "reflection": ""
+      }
     }
   ],
   "services": [
@@ -210,7 +225,31 @@
       "slug": "flight-operations",
       "name": "Flight operations",
       "photos": []
+    },
+    {
+      "slug": "the-world-from-above",
+      "name": "The World from Above",
+      "subtitle": "Nadir Photography",
+      "description": "Five photographs of different subjects or environments, captured with the camera pointing straight down.",
+      "photos": [],
+      "project": {
+        "kind": "nadir",
+        "overview": "",
+        "angle": "",
+        "composition": "",
+        "lighting": "",
+        "subject": "",
+        "aircraft": "",
+        "date": "",
+        "location": "",
+        "duration": "",
+        "altitude": "",
+        "interest": "",
+        "reflection": ""
+      }
     }
   ],
-  "hidden": []
+  "hidden": [
+    "20.jpg"
+  ]
 }
