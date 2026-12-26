@@ -231,21 +231,47 @@
       "name": "The World from Above",
       "subtitle": "Nadir Photography",
       "description": "Five photographs of different subjects or environments, captured with the camera pointing straight down.",
-      "photos": [],
+      "photos": [
+        {
+          "path": "galleries/the-world-from-above/dji_fly_20261217_090338_0071_1797521323519_photo_beautify.JPG",
+          "title": "Snowy parks",
+          "meta": "You knock but nobody answers..."
+        },
+        {
+          "path": "galleries/the-world-from-above/IMG_0002.jpg",
+          "title": "Natural lines",
+          "meta": "Roads and paths crossing"
+        },
+        {
+          "path": "galleries/the-world-from-above/IMG_0004.jpg",
+          "title": "Shape of efficiency ",
+          "meta": "Bus lot for herding people "
+        },
+        {
+          "path": "galleries/the-world-from-above/IMG_0006.jpg",
+          "title": "Snow sports",
+          "meta": "Football but cold and wet"
+        },
+        {
+          "path": "galleries/the-world-from-above/dji_fly_20261217_085550_0066_1797521326413_photo_beautify.JPG",
+          "title": "Touch me not",
+          "meta": "Ice creeping up to the dock"
+        }
+      ],
       "project": {
         "kind": "nadir",
-        "overview": "",
-        "angle": "",
-        "composition": "",
-        "lighting": "",
-        "subject": "",
-        "aircraft": "",
-        "date": "",
-        "location": "",
-        "duration": "",
-        "altitude": "",
-        "interest": "",
-        "reflection": ""
+        "overview": "I wanted to show how parks are usually left untouched after the first snow fall, I think it shows how weather changes our behavior  in large ways as well as smaller ways that we might not realize.  ",
+        "angle": "-90",
+        "composition": "Symmetry ",
+        "lighting": "clouds",
+        "subject": "the park",
+        "aircraft": "DJI neo 2",
+        "date": "Dec 17, 2026",
+        "location": "round lake",
+        "duration": "5 mins",
+        "altitude": "100 ft",
+        "interest": "I think the lack of foot prints in contrast to the shoveled path is thought invoking. ",
+        "reflection": "I learned that the way we look at ground level only shows us a very limited perspective and by taking a step back and looking at a different angle can show us something that we might have never noticed  before."
       }
     }
   ],
