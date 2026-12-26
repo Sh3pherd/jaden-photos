@@ -1,0 +1,35 @@
+/* Shared decorative sky. Keep all content, photos and controls above it. */
+body{isolation:isolate;min-height:100vh}
+body .hero-bg,body #hero{background:transparent}
+.sky-background{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--hero-top),var(--hero-mid) 60%,var(--bg));}
+.sky-day,.sky-night{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.sky-day{display:none}
+:root[data-theme="light"] .sky-day{display:block}
+:root[data-theme="light"] .sky-night{display:none}
+.sky-cloud{
+ position:absolute;left:0;top:var(--y);width:var(--w);height:calc(var(--w)*.43);
+ opacity:var(--opacity);filter:blur(4px);
+ background:
+ radial-gradient(ellipse at 49% 67%,#fff 0 25%,#f8fcffb5 43%,transparent 69%),
+ radial-gradient(ellipse at 37% 46%,#fff 0 19%,#f5faffc9 34%,transparent 54%),
+ radial-gradient(ellipse at 58% 36%,#fff 0 17%,#f8fcffb0 31%,transparent 51%),
+ radial-gradient(ellipse at 76% 59%,#fff 0 15%,#f7fbffb0 30%,transparent 48%),
+ radial-gradient(ellipse at 18% 69%,#fff 0 14%,#f8fcffb5 30%,transparent 47%);
+ animation:sky-cloud-cross var(--duration) linear var(--delay) infinite;
+ will-change:transform;
+}
+.sky-cloud:nth-child(1){--y:7%;--w:clamp(220px,38vw,600px);--opacity:.75;--duration:102s;--delay:-39s;--still:8vw}
+.sky-cloud:nth-child(2){--y:25%;--w:clamp(170px,27vw,430px);--opacity:.54;--duration:135s;--delay:-101s;--still:68vw}
+.sky-cloud:nth-child(3){--y:45%;--w:clamp(220px,40vw,640px);--opacity:.62;--duration:115s;--delay:-86s;--still:36vw}
+.sky-cloud:nth-child(4){--y:67%;--w:clamp(160px,25vw,390px);--opacity:.43;--duration:155s;--delay:-50s;--still:-12vw}
+.sky-cloud:nth-child(5){--y:78%;--w:clamp(230px,43vw,670px);--opacity:.56;--duration:124s;--delay:-109s;--still:65vw}
+.sky-cloud:nth-child(6){--y:13%;--w:clamp(130px,20vw,310px);--opacity:.33;--duration:180s;--delay:-156s;--still:47vw}
+@keyframes sky-cloud-cross{
+ from{transform:translate3d(calc(-1 * var(--w) - 24px),0,0)}
+ to{transform:translate3d(calc(100vw + 24px),0,0)}
+}
+.sky-background[data-paused] .sky-cloud{animation-play-state:paused}
+@media(max-width:600px){.sky-cloud:nth-child(6){display:none}.sky-cloud{filter:blur(3px)}}
+@media(prefers-reduced-motion:reduce){
+ .sky-cloud{animation:none;transform:translateX(var(--still));will-change:auto}
+}

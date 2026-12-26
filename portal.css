@@ -64,9 +64,9 @@
 }
 
 /* Reflective silver grid, exclusive to the hidden Portal palette.
-   Fixed to the viewport and deliberately non-interactive. */
+   Fixed behind content and deliberately non-interactive. */
 .portal-grid-overlay{
- position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden;
+ position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
  visibility:hidden;opacity:0;transition:opacity .32s ease,visibility .32s;
  --grid-cell:52px;--grid-x:50vw;--grid-y:50vh;--grid-base:rgba(188,207,219,.14);--grid-silver:rgba(239,249,255,.72);--grid-edge:rgba(149,178,196,.34);
 }
