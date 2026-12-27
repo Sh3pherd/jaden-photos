@@ -24,7 +24,7 @@
 .portal-cube{position:absolute;width:34%;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(145deg,#6baaaa,#2b5962);border:2px solid #9ac9c8;border-radius:13%;box-shadow:inset 0 0 0 5px #21475366,0 12px 15px #0008;color:#ffd0e1;font:bold clamp(24px,6vw,51px)/1 system-ui;transform:rotate(-10deg);opacity:0;animation:portal-cube-reveal .42s .74s ease both}
 .portal-cube::before{content:"";position:absolute;inset:-12% 7% auto;height:13%;transform:skewX(-32deg);background:#a6ccca;border-radius:5px}
 .portal-cube::after{content:"";position:absolute;left:-12%;width:12%;top:7%;bottom:7%;transform:skewY(-35deg);background:#193741;border-radius:4px}
-.portal-welcome{position:absolute;left:0;right:0;bottom:2%;text-align:center;font:600 clamp(.9rem,3vw,1.15rem) Nunito,sans-serif;color:#eaf7ff;letter-spacing:.06em;opacity:0;animation:portal-cube-reveal .35s 1.2s ease both}
+.portal-welcome{position:absolute;left:0;right:0;bottom:2%;text-align:center;font:600 clamp(.9rem,3vw,1.15rem) Inter,sans-serif;color:#eaf7ff;letter-spacing:.06em;opacity:0;animation:portal-cube-reveal .35s 1.2s ease both}
 @keyframes portal-veil{0%{opacity:0}10%,78%{opacity:1}100%{opacity:0}}
 @keyframes portal-blade-open{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-85px) rotate(-32deg)}}
 @keyframes portal-cube-reveal{from{opacity:0}to{opacity:1}}

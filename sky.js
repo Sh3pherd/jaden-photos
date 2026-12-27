@@ -11,11 +11,28 @@
  function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
  // Recognizable constellation/asterism diagrams, intentionally not a dated sky map.
  const constellations=[
-  {x:.22,y:.26,scale:1.0,points:[[-.30,-.80],[.62,-.68],[-.03,-.12],[.20,-.06],[.43,0],[-.42,.85],[.58,.94],[-.55,-1.15]],links:[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,7],[0,1]]},
-  {x:.76,y:.20,scale:1.02,points:[[-.98,-.34],[-.62,-.47],[-.26,-.36],[.10,-.02],[.55,-.18],[.82,.38],[.25,.49]],links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
-  {x:.18,y:.73,scale:.86,points:[[-.92,-.32],[-.51,.31],[-.08,-.24],[.38,.31],[.90,-.40]],links:[[0,1],[1,2],[2,3],[3,4]]},
-  {x:.78,y:.71,scale:.9,points:[[-.67,-.74],[-.29,-.28],[.03,.05],[.47,.44],[.82,.76],[-.69,.39],[.77,-.32]],links:[[0,1],[1,2],[2,3],[3,4],[5,2],[2,6]]}
+  {"name":"Orion","points":[[-0.3,-0.8],[0.62,-0.68],[-0.03,-0.12],[0.2,-0.06],[0.43,0],[-0.42,0.85],[0.58,0.94],[-0.55,-1.15]],"links":[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,7],[0,1]]},
+  {"name":"Ursa Major","points":[[-0.98,-0.34],[-0.62,-0.47],[-0.26,-0.36],[0.1,-0.02],[0.55,-0.18],[0.82,0.38],[0.25,0.49]],"links":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+  {"name":"Cassiopeia","points":[[-0.92,-0.32],[-0.51,0.31],[-0.08,-0.24],[0.38,0.31],[0.9,-0.4]],"links":[[0,1],[1,2],[2,3],[3,4]]},
+  {"name":"Cygnus","points":[[-0.67,-0.74],[-0.29,-0.28],[0.03,0.05],[0.47,0.44],[0.82,0.76],[-0.69,0.39],[0.77,-0.32]],"links":[[0,1],[1,2],[2,3],[3,4],[5,2],[2,6]]},
+  {"name":"Ursa Minor","points":[[-0.91,-0.65],[-0.48,-0.45],[-0.15,-0.15],[0.2,0.15],[0.79,0.05],[0.89,0.63],[0.32,0.74]],"links":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+  {"name":"Leo","points":[[-0.91,0.64],[-0.65,0.05],[-0.18,0.12],[0.43,0.38],[0.75,-0.05],[0.51,-0.58],[0.09,-0.75],[-0.02,-0.38]],"links":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,2],[2,1]]},
+  {"name":"Taurus","points":[[-0.9,-0.78],[-0.39,-0.25],[0.04,0.07],[0.36,-0.24],[0.86,-0.77],[-0.13,0.34],[0.37,0.46],[0.77,0.86]],"links":[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7]]},
+  {"name":"Scorpius","points":[[-0.81,-0.69],[-0.58,-0.39],[-0.33,-0.59],[-0.24,0.01],[-0.05,0.43],[0.26,0.74],[0.61,0.62],[0.76,0.23],[0.63,-0.02],[0.45,0.08]],"links":[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]]},
+  {"name":"Lyra","points":[[-0.64,-0.73],[-0.21,-0.3],[0.34,-0.49],[0.68,0.42],[0.13,0.64]],"links":[[0,1],[1,2],[2,3],[3,4],[4,1]]},
+  {"name":"Gemini","points":[[-0.65,-0.78],[0.37,-0.82],[-0.48,-0.27],[0.49,-0.24],[-0.65,0.21],[0.56,0.25],[-0.9,0.69],[-0.18,0.73],[0.31,0.75],[0.88,0.66]],"links":[[0,2],[1,3],[2,3],[2,4],[3,5],[4,6],[4,7],[5,8],[5,9]]},
+  {"name":"Pegasus","points":[[-0.65,-0.55],[0.36,-0.67],[0.65,0.43],[-0.43,0.69],[-0.97,0.26],[0.84,-0.84]],"links":[[0,1],[1,2],[2,3],[3,0],[0,4],[1,5]]},
+  {"name":"Aquila","points":[[-0.53,-0.62],[0,-0.3],[0.53,0.01],[-0.08,0.31],[0.14,0.78],[-0.77,0.3],[0.82,-0.55]],"links":[[0,1],[1,2],[1,3],[3,4],[3,5],[2,6]]}
  ];
+ // Each document band has a different selection and position, stable when revisited.
+ function patternsFor(index){
+  const positions=w>=800?[[.17,.23],[.50,.30],[.83,.20],[.22,.72],[.53,.77],[.82,.66]]:[[.23,.23],[.77,.31],[.21,.72],[.76,.76]];
+  return positions.map(([x,y],slot)=>{
+   const pattern=constellations[(index*5+slot)%constellations.length];
+   const shift=index?Math.sin(index*2.1+slot*1.9)*.035:0;
+   return {...pattern,x:x+shift,y:y+shift*.8,scale:.88+((index+slot)%3)*.10};
+  });
+ }
  function resize(){
   w=sky.clientWidth;h=Math.max(1,window.innerHeight);
   for(const band of bands.values())band.element.remove();
@@ -31,8 +48,8 @@
   }
   element.append(day);sky.append(element);
   seed=(34787+Math.imul(index,98731))>>>0;
-  const points=Array.from({length:Math.min(170,Math.max(52,Math.round(w*h/10500)))},()=>({x:random(),y:random(),r:.45+random()*.95,a:.16+random()*.45,p:random()*TAU,s:.35+random()*.9}));
-  return {element,points,index,context:null};
+  const points=Array.from({length:Math.min(220,Math.max(70,Math.round(w*h/8500)))},()=>({x:random(),y:random(),r:.45+random()*.95,a:.16+random()*.45,p:random()*TAU,s:.35+random()*.9}));
+  return {element,points,index,patterns:patternsFor(index),context:null};
  }
  function nightCanvas(band){
   if(band.context)return band.context;
@@ -56,10 +73,10 @@
   return changed;
  }
  function dot(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
- function drawStars(t){
+ function drawStars(t,patterns){
   for(const s of stars){const a=s.a*(.83+.17*Math.sin(t*s.s+s.p));dot(s.x*w,s.y*h,s.r,'rgba(225,241,255,'+a+')');}
   const scale=Math.min(w,h)*.078;
-  constellations.forEach((c,i)=>{
+  patterns.forEach((c,i)=>{
    const x=c.x*w+Math.sin(t*.035+i)*9,y=c.y*h+Math.cos(t*.028+i)*8;
    const p=c.points.map(([a,b])=>[x+a*scale*c.scale,y+b*scale*c.scale]);
    ctx.strokeStyle='rgba(155,201,240,'+(.14+.055*Math.sin(t*.15+i))+')';ctx.lineWidth=.9;
@@ -101,7 +118,7 @@
    if(!includeNearby&&(band.index<first||band.index>last))continue;
    ctx=nightCanvas(band);if(!ctx)continue;
    stars=band.points;const phase=band.index*19;
-   ctx.clearRect(0,0,w,h);drawStars(t+phase);
+   ctx.clearRect(0,0,w,h);drawStars(t+phase,band.patterns);
    if(animated){plane(t+phase,7,.39,false);if(w>=800)plane(t+phase,54,.78,true);drone(t+phase,1,.64,.56);if(w>=800)drone(t+phase,4,.32,.84);shootingStar(t+phase);}
   }
  }
