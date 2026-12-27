@@ -40,7 +40,7 @@
  const setPalette=enabled=>{
    if(enabled){root.dataset.portal='on';paintActionLabels();}else{delete root.dataset.portal;clearGridLight();}
    const meta=document.querySelector('meta[name="theme-color"]');
-   if(meta)meta.content=enabled?(root.dataset.theme==='light'?'#f1f3f5':'#141c24'):(root.dataset.theme==='light'?'#eaf7ff':'#0a1a28');
+   if(meta)meta.content=enabled?(root.dataset.theme==='light'?'#f1f3f5':'#141c24'):(root.dataset.theme==='light'?'#f7f6f2':'#141a1e');
  };
  const save=enabled=>{try{if(enabled)localStorage.setItem(key,'on');else localStorage.removeItem(key);}catch(_){}};
  const resetClicks=()=>{clicks=[];try{sessionStorage.removeItem(countKey);}catch(_){}};

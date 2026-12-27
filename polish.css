@@ -78,7 +78,7 @@ footer{gap:1rem;flex-wrap:wrap}
 .lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;object-fit:contain}
 .lightbox-caption{grid-column:1/-1;grid-row:3;text-align:center;overflow-wrap:anywhere;font-size:.95rem}
 body:has(.lightbox[open]){overflow:hidden}
-@media(max-width:1240px){
+@media(max-width:820px){
  .nav-links{display:flex;visibility:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity var(--motion) ease,transform var(--motion) ease,visibility var(--motion);max-height:calc(100dvh - 72px)}
  .nav-links.active{visibility:visible;opacity:1;transform:none;pointer-events:auto}
  .nav-links a{min-height:44px}

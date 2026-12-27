@@ -14,7 +14,7 @@
  document.addEventListener('gallery:ready',prepPhotos);
  // The original image link remains a usable fallback if JavaScript is disabled.
  const gallerySelector='.photo-card';
- let dialog, image, caption, previous, next, close, photos=[], position=0, opener, swipeX, isReel=false;
+ let dialog, image, caption, previous, next, close, photos=[], position=0, opener, swipeX, isReel=false, isWork=false;
  const button=(cls,label,content)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.textContent=content;return b};
  function createLightbox(){
   dialog=document.createElement('dialog');dialog.className='lightbox';dialog.setAttribute('aria-label','Photo viewer');
@@ -33,25 +33,30 @@
   if(!photos.length)return;
   if(isReel)i=(i%photos.length+photos.length)%photos.length;
   if(i<0||i>=photos.length)return;position=i;const photo=photos[i];const img=isReel?photo:photo.querySelector('img');
-  image.src=isReel?(img.currentSrc||img.src):photo.href;image.alt=img?.alt||'Photograph';
-  const title=isReel?image.alt:(photo.querySelector('.photo-card-title')?.textContent||image.alt),description=isReel?'':photo.querySelector('.photo-card-meta')?.textContent;
+  image.src=(isReel||isWork)?(img.currentSrc||img.src):photo.href;image.alt=img?.alt||'Photograph';
+  const title=isReel?image.alt:(photo.querySelector(isWork?'.work-title':'.photo-card-title')?.textContent||image.alt),description=isReel?'':photo.querySelector(isWork?'.work-cat':'.photo-card-meta')?.textContent;
   caption.textContent=title+(description?' — '+description:'')+' · '+(i+1)+' of '+photos.length;
+  if(isWork){const collection=document.createElement('a');collection.href=photo.href;collection.textContent='View collection';caption.append(document.createTextNode(' · '),collection);}
   previous.disabled=photos.length<2||(!isReel&&i===0);next.disabled=photos.length<2||(!isReel&&i===photos.length-1);
  }
  document.addEventListener('click',e=>{
-  const reelImage=e.target.closest('.reel-img'),link=e.target.closest(gallerySelector);
-  if((!reelImage&&!link)||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!('HTMLDialogElement' in window))return;
+  const reelImage=e.target.closest('.reel-img'),link=e.target.closest(gallerySelector),work=e.target.closest('.works-grid .work-item');
+  if((!reelImage&&!link&&!work)||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!('HTMLDialogElement' in window))return;
   let i=-1;
   if(reelImage){
    const reel=reelImage.closest('.reel');if(!reel)return;
    photos=[...reel.querySelectorAll('.reel-img:not([data-reel-copy])')];
    i=reelImage.hasAttribute('data-reel-copy')?Number(reelImage.dataset.reelIndex):photos.indexOf(reelImage);
    if(!Number.isInteger(i)||i<0||i>=photos.length)return;
-   isReel=true;opener=reelImage.hasAttribute('data-reel-copy')?reel:reelImage;
+   isReel=true;isWork=false;opener=reelImage.hasAttribute('data-reel-copy')?reel:reelImage;
+  }else if(work){
+   const group=work.closest('.works-grid');if(!group)return;
+   photos=[...group.querySelectorAll('.work-item')];i=photos.indexOf(work);if(i<0)return;
+   isReel=false;isWork=true;opener=work;
   }else{
    const group=link.closest('.project-layout')||link.closest('.photo-grid,.service-portfolio');if(!group)return;
    photos=[...group.querySelectorAll(gallerySelector)];i=photos.indexOf(link);if(i<0)return;
-   isReel=false;opener=link;
+   isReel=false;isWork=false;opener=link;
   }
   e.preventDefault();if(!dialog)createLightbox();show(i);dialog.showModal();document.dispatchEvent(new Event('photo-viewer:open'));close.focus();
  });
