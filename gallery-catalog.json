@@ -53,6 +53,34 @@
       ]
     },
     {
+      "slug": "what-april-showers-brought",
+      "name": "What April showers brought",
+      "subtitle": "May flowers ",
+      "description": "",
+      "photos": [
+        {
+          "path": "galleries/what-april-showers-brought/arb late spring no water-1.jpg",
+          "title": "Purple Tulips ",
+          "meta": ""
+        },
+        {
+          "path": "galleries/what-april-showers-brought/arb late spring no water-4.jpg",
+          "title": "Standing out",
+          "meta": ""
+        },
+        {
+          "path": "galleries/what-april-showers-brought/arb late spring no water-3.jpg",
+          "title": "Alone in a crowd ",
+          "meta": ""
+        },
+        {
+          "path": "galleries/what-april-showers-brought/arb late spring no water-2.jpg",
+          "title": "Together ",
+          "meta": ""
+        }
+      ]
+    },
+    {
       "slug": "wild-moments",
       "name": "Wild Moments",
       "subtitle": "Nature & Documentary",
