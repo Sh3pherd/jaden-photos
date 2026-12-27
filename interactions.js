@@ -14,7 +14,7 @@
  document.addEventListener('gallery:ready',prepPhotos);
  // The original image link remains a usable fallback if JavaScript is disabled.
  const gallerySelector='.photo-card';
- let dialog, image, caption, previous, next, close, photos=[], position=0, opener, swipeX;
+ let dialog, image, caption, previous, next, close, photos=[], position=0, opener, swipeX, isReel=false;
  const button=(cls,label,content)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.textContent=content;return b};
  function createLightbox(){
   dialog=document.createElement('dialog');dialog.className='lightbox';dialog.setAttribute('aria-label','Photo viewer');
@@ -25,22 +25,35 @@
   close.addEventListener('click',()=>dialog.close());previous.addEventListener('click',()=>show(position-1));next.addEventListener('click',()=>show(position+1));
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
   dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(position-1)}if(e.key==='ArrowRight'){e.preventDefault();show(position+1)}});
-  dialog.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus({preventScroll:true});});
+  dialog.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus({preventScroll:true});document.dispatchEvent(new Event('photo-viewer:close'));});
   figure.addEventListener('touchstart',e=>{swipeX=e.changedTouches[0].clientX},{passive:true});
   figure.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-swipeX;if(Math.abs(delta)>50)show(position+(delta>0?-1:1));swipeX=undefined},{passive:true});
  }
  function show(i){
-  if(i<0||i>=photos.length)return;position=i;const photo=photos[i];const img=photo.querySelector('img');
-  image.src=photo.href;image.alt=img?.alt||'Photograph';
-  const title=photo.querySelector('.photo-card-title')?.textContent||image.alt,description=photo.querySelector('.photo-card-meta')?.textContent;caption.textContent=title+(description?' — '+description:'')+' · '+(i+1)+' of '+photos.length;
-  previous.disabled=i===0;next.disabled=i===photos.length-1;
+  if(!photos.length)return;
+  if(isReel)i=(i%photos.length+photos.length)%photos.length;
+  if(i<0||i>=photos.length)return;position=i;const photo=photos[i];const img=isReel?photo:photo.querySelector('img');
+  image.src=isReel?(img.currentSrc||img.src):photo.href;image.alt=img?.alt||'Photograph';
+  const title=isReel?image.alt:(photo.querySelector('.photo-card-title')?.textContent||image.alt),description=isReel?'':photo.querySelector('.photo-card-meta')?.textContent;
+  caption.textContent=title+(description?' — '+description:'')+' · '+(i+1)+' of '+photos.length;
+  previous.disabled=photos.length<2||(!isReel&&i===0);next.disabled=photos.length<2||(!isReel&&i===photos.length-1);
  }
  document.addEventListener('click',e=>{
-  const link=e.target.closest(gallerySelector);
-  if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!('HTMLDialogElement' in window))return;
-  const group=link.closest('.project-layout')||link.closest('.photo-grid,.service-portfolio');if(!group)return;
-  photos=[...group.querySelectorAll(gallerySelector)];const i=photos.indexOf(link);if(i<0)return;
-  e.preventDefault();if(!dialog)createLightbox();opener=link;show(i);dialog.showModal();close.focus();
+  const reelImage=e.target.closest('.reel-img'),link=e.target.closest(gallerySelector);
+  if((!reelImage&&!link)||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!('HTMLDialogElement' in window))return;
+  let i=-1;
+  if(reelImage){
+   const reel=reelImage.closest('.reel');if(!reel)return;
+   photos=[...reel.querySelectorAll('.reel-img:not([data-reel-copy])')];
+   i=reelImage.hasAttribute('data-reel-copy')?Number(reelImage.dataset.reelIndex):photos.indexOf(reelImage);
+   if(!Number.isInteger(i)||i<0||i>=photos.length)return;
+   isReel=true;opener=reelImage.hasAttribute('data-reel-copy')?reel:reelImage;
+  }else{
+   const group=link.closest('.project-layout')||link.closest('.photo-grid,.service-portfolio');if(!group)return;
+   photos=[...group.querySelectorAll(gallerySelector)];i=photos.indexOf(link);if(i<0)return;
+   isReel=false;opener=link;
+  }
+  e.preventDefault();if(!dialog)createLightbox();show(i);dialog.showModal();document.dispatchEvent(new Event('photo-viewer:open'));close.focus();
  });
  // Keep the current collection easy to locate on long gallery pages.
  const gallery=document.getElementById('gallery');

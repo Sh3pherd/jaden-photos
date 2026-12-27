@@ -5,20 +5,26 @@
   document.querySelectorAll('.reel').forEach(reel => {
     const track = reel.querySelector('.reel-track');
     const originals = track ? [...track.children] : [];
-    if (originals.length < 2) return;
+    if (!originals.length) return;
     const makeCopy = img => {
       const copy = img.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
       copy.alt = '';
+      copy.removeAttribute('tabindex');
+      copy.removeAttribute('role');
+      copy.removeAttribute('aria-label');
       copy.draggable = false;
       copy.dataset.reelCopy = 'true';
       return copy;
     };
-    originals.forEach(img => { img.draggable = false; });
+    originals.forEach((img,i) => {
+      img.draggable = false;img.dataset.reelIndex=String(i);img.tabIndex=0;
+      img.setAttribute('role','button');img.setAttribute('aria-label','View photo: '+(img.alt||'Photograph '+(i+1)));
+    });
     let cycle = 0, base = 0, after = 0, lastWritten = 0;
     let paused = motion.matches, hovered = false, focused = false, onscreen = true;
     let holdUntil = 0, lastFrame = 0, fraction = 0, arrow = null;
-    let pointer = null, dragging = false;
+    let pointer = null, dragging = false, suppressClick = false, viewerOpen = false;
     reel.classList.add('reel-loop');
     reel.tabIndex = 0;
     reel.setAttribute('role', 'region');
@@ -106,9 +112,12 @@
     else if (motion.addListener) motion.addListener(motionChange);
     reel.addEventListener('mouseenter', () => { hovered = true; });
     reel.addEventListener('mouseleave', () => { hovered = false; });
-    reel.addEventListener('focus', () => { focused = true; });
-    reel.addEventListener('blur', () => { focused = false; });
+    reel.addEventListener('focusin', e => { focused = e.target.matches(':focus-visible'); });
+    reel.addEventListener('focusout', e => { focused = !!e.relatedTarget && reel.contains(e.relatedTarget) && e.relatedTarget.matches(':focus-visible'); });
+    document.addEventListener('photo-viewer:open',()=>{viewerOpen=true;arrow=null;});
+    document.addEventListener('photo-viewer:close',()=>{viewerOpen=false;holdUntil=performance.now()+500;});
     reel.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.reel-img[role="button"]')) {e.preventDefault();e.target.click();return;}
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         step(e.key === 'ArrowLeft' ? -1 : 1);
@@ -126,40 +135,42 @@
       const max = reel.scrollWidth - reel.clientWidth;
       if (reel.scrollLeft < cycle / 2 || reel.scrollLeft > max - cycle / 2) write(reel.scrollLeft);
     }, {passive:true});
+    // Do not capture a simple click or tap. Only capture actual mouse drags.
     reel.addEventListener('pointerdown', e => {
-      hold();
-      arrow = null;
-      if (e.pointerType === 'touch' || e.button !== 0) return;
-      pointer = {id:e.pointerId, x:e.clientX, left:reel.scrollLeft};
-      reel.setPointerCapture(e.pointerId);
-      reel.classList.add('is-dragging');
-      dragging = true;
-      e.preventDefault();
+      hold();arrow=null;suppressClick=false;
+      if(e.button!==0||e.isPrimary===false)return;
+      pointer={id:e.pointerId,x:e.clientX,y:e.clientY,left:reel.scrollLeft,type:e.pointerType,moved:false};
     });
     reel.addEventListener('pointermove', e => {
-      if (pointer?.id !== e.pointerId) return;
-      write(pointer.left - (e.clientX - pointer.x));
-      hold();
+      if(pointer?.id!==e.pointerId)return;
+      const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+      if(!pointer.moved&&Math.hypot(dx,dy)<8)return;
+      pointer.moved=true;suppressClick=true;hold();
+      if(pointer.type==='touch')return; // Native touch scrolling stays intact.
+      if(!dragging){dragging=true;reel.classList.add('is-dragging');reel.setPointerCapture(e.pointerId);}
+      write(pointer.left-dx);e.preventDefault();
     });
-    const release = e => {
-      if (pointer?.id === e.pointerId) {
-        pointer = null;
-        dragging = false;
-        reel.classList.remove('is-dragging');
-      }
-      hold();
+    const release=e=>{
+      if(pointer?.id!==e.pointerId)return;
+      suppressClick=pointer.moved||e.type==='pointercancel';
+      pointer=null;dragging=false;reel.classList.remove('is-dragging');hold();
     };
-    reel.addEventListener('pointerup', release);
-    reel.addEventListener('pointercancel', release);
-    reel.addEventListener('lostpointercapture', release);
+    reel.addEventListener('pointerup',release);
+    reel.addEventListener('pointercancel',release);
+    reel.addEventListener('lostpointercapture',release);
+    reel.addEventListener('click',e=>{
+      if(suppressClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
+      suppressClick=false;
+    },true);
     function frame(now) {
       const elapsed = lastFrame ? Math.min(now - lastFrame, 50) : 0;
       lastFrame = now;
-      if (arrow) {
+      if (viewerOpen) {arrow=null;}
+      else if (arrow) {
         const t = Math.min((now - arrow.start) / 320, 1);
         write(arrow.from + arrow.distance * (1 - Math.pow(1 - t, 3)));
         if (t === 1) arrow = null;
-      } else if (cycle && !paused && !hovered && !focused && !dragging && onscreen && !document.hidden && now >= holdUntil) {
+      } else if (cycle && !paused && !hovered && !focused && !dragging && !pointer && onscreen && !document.hidden && now >= holdUntil) {
         fraction += elapsed * 0.035;
         const pixels = Math.floor(fraction);
         fraction -= pixels;

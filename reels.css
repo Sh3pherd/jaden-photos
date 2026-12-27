@@ -9,3 +9,5 @@
 .reel-controls button:nth-child(2){font-size:.95rem}
 .reel-controls button:hover{border-color:var(--sky)}
 .reel-controls button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+.reel-loop .reel-img{cursor:zoom-in}.reel-loop.is-dragging .reel-img{cursor:grabbing}.reel-loop .reel-img:focus-visible{outline:3px solid var(--sky);outline-offset:-4px}

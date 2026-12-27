@@ -1,1 +1,8 @@
 #pricing,#booking{padding:4rem 3rem}.price-label{font-weight:800;color:var(--sky);margin-bottom:.7rem}@media(max-width:768px){#pricing,#booking{padding:3rem 1.5rem}}
+
+#about-me.contact-about{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+.about-me-portrait{width:100%;max-width:370px;justify-self:center;min-width:0}
+.about-me-placeholder,.about-me-portrait img{display:block;width:100%;aspect-ratio:4/5;border:1px solid var(--line);border-radius:var(--radius,18px);background:var(--surface);object-fit:contain}
+.about-me-placeholder{display:grid;place-items:center;border-style:dashed;color:var(--mist);text-align:center;padding:1rem}
+.about-me-text h2{margin-bottom:1rem}
+@media(max-width:768px){#about-me.contact-about{grid-template-columns:1fr;gap:1.5rem}.about-me-portrait{max-width:300px}}

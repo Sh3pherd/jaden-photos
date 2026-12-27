@@ -4,12 +4,12 @@ html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;background:rgba(10,26,40,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.25rem;color:var(--text);text-decoration:none}
+.nav-logo{font-family:'Inter',sans-serif;font-weight:600;font-size:1.25rem;color:var(--text);text-decoration:none}
 .nav-links{display:flex;gap:.2rem;list-style:none}
 .nav-links a{display:block;font-weight:700;font-size:.9rem;color:var(--text);text-decoration:none;padding:.5rem .85rem;border-radius:999px}
 .nav-links a[aria-current]{background:var(--sky);color:var(--ink)}
 .menu-btn{display:none;background:none;border:2px solid var(--line);border-radius:12px;color:var(--text);font-size:1.4rem;line-height:1;width:46px;height:46px;cursor:pointer}
-h1,h2,h3,.work-title,.service-name,.stat-val,.shoot-label-num,.photo-card-title,.label{font-family:'Space Grotesk',sans-serif;font-weight:600}
+h1,h2,h3,h4,h5,h6,.work-title,.service-name,.stat-val,.shoot-label-num,.photo-card-title,.label{font-family:'PT Serif Caption',Georgia,serif;font-weight:400}
 em{font-style:normal}
 .label{font-weight:500;font-size:1.05rem;color:var(--sky);margin-bottom:2rem}
 .eyebrow{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:.85rem;padding:.3rem 1rem;border-radius:999px;margin-bottom:1.2rem}

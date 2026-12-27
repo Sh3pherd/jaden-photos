@@ -24,6 +24,11 @@
     if(photo.meta) caption.append(el('div','photo-card-meta',photo.meta));
     link.append(img,caption); return link;
   }
+  function fillPortrait(slot,photos){
+    const photo=photos.find(p=>safePath(p.path));if(!photo)return;
+    const img=el('img','about-me-photo');img.alt=photo.meta||photo.title||'Portrait of the photographer';img.decoding='async';
+    img.addEventListener('load',()=>slot.replaceChildren(img),{once:true});img.src=urlFor(safePath(photo.path));
+  }
   function fill(grid, photos) { grid.replaceChildren(...photos.map(card).filter(Boolean)); }
   function renderSection(g, i) {
     const s=el('section','gallery-section');s.id=g.slug;s.dataset.uploadGallery=g.slug;
@@ -68,6 +73,7 @@
       }else{
         for(const s of sections){
           const g=catalog.services.find(g=>g.slug===s.dataset.uploadGallery); if(!g)continue;
+          if(s.hasAttribute('data-portrait-slot')){fillPortrait(s,g.photos);continue;}
           if(g.project&&window.JadenProjects){const body=s.querySelector('[data-project-content]');if(body)body.innerHTML=JadenProjects.html(g);continue;}
           const grid=s.querySelector('.service-portfolio'); if(!grid)continue;
           fill(grid,g.photos);const empty=s.querySelector('.gallery-empty');
