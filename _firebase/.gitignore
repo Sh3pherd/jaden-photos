@@ -1,0 +1,5 @@
+# Made by npm install, npm run build and the Firebase tools
+node_modules/
+public/
+.firebase/
+*.log

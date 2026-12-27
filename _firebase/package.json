@@ -1,0 +1,15 @@
+{
+  "name": "jaden-photos-firebase",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "npm run build && npx -y firebase-tools@16 emulators:start --only hosting --project demo-jaden-photos",
+    "deploy": "npm run build && npx -y firebase-tools@16 deploy --only hosting"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
