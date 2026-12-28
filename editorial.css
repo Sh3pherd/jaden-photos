@@ -1,11 +1,11 @@
 /* Editorial layout and quieter shared styling; existing content and special theme stay intact. */
-:root{--radius:7px}
+:root{--radius:0}
 :root[data-theme="dark"]:not([data-portal="on"]){--bg:#141a1e;--surface:#1d252b;--line:#344047;--text:#edf0ee;--mist:#acb8b8;--sky:#a7c1c5;--deep:#4e7579;--sun:#c5d9cf;--ink:#172321;--nav-bg:#141a1e;--hero-top:#202a32;--hero-mid:#171e23;--accent:#c5d9cf;--stat:#d9e5df}
 :root[data-theme="light"]:not([data-portal="on"]){--bg:#f7f6f2;--surface:#fff;--line:#d8dbd7;--text:#26312f;--mist:#52625e;--sky:#335e60;--deep:#38615d;--sun:#345e5b;--ink:#fff;--nav-bg:#f7f6f2;--hero-top:#e7eef0;--hero-mid:#f2f5f2;--accent:#dce7e1;--stat:#355f5b}
 :root:not([data-portal="on"]) :is(.btn,.btn-link,.btn-submit){background:var(--text);color:var(--bg);font-weight:600}
 :root:not([data-portal="on"]) :is(.btn,.btn-link,.btn-submit):hover{background:var(--sky);color:var(--bg);box-shadow:none}
 :root:not([data-portal="on"]) .nav-links a[aria-current],:root:not([data-portal="on"]) .gallery-index a[aria-current]{color:var(--text);background:transparent;text-decoration:underline;text-underline-offset:.35em}
-.nav-links a,.nav-services summary{font-weight:500;border-radius:5px}
+.nav-links a,.nav-services summary{font-weight:500;border-radius:0}
 .nav-services{position:relative;list-style:none}
 .nav-services summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.4rem;white-space:nowrap;padding:.5rem .65rem;font-size:.9rem;line-height:1.65;color:var(--text)}
 .nav-services summary::-webkit-details-marker{display:none}
@@ -13,7 +13,7 @@
 .nav-services summary:hover{background:var(--surface)}
 .nav-services details:has(a[aria-current]) summary{text-decoration:underline;text-underline-offset:.35em}
 .nav-services details[open] summary span{transform:rotate(180deg)}
-.nav-service-list{list-style:none;position:absolute;top:calc(100% + .5rem);left:0;min-width:200px;padding:.4rem;background:var(--nav-bg);border:1px solid var(--line);border-radius:7px;box-shadow:0 8px 24px #0002}
+.nav-service-list{list-style:none;position:absolute;top:calc(100% + .5rem);left:0;min-width:200px;padding:.4rem;background:var(--nav-bg);border:1px solid var(--line);border-radius:0;box-shadow:0 8px 24px #0002}
 .nav-service-list a{padding:.65rem .85rem}
 :root[data-portal="on"] .nav-services summary{color:#ffaf58}
 :root:not([data-portal="on"]) :is(.theme-btn,.menu-btn){background:transparent;border-color:transparent}
@@ -28,7 +28,7 @@
 .hero-actions .text-link{font-weight:500;font-size:.9rem}
 #hero #works{padding:0}
 .hero-portfolio .works-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:repeat(2,clamp(155px,20vw,235px)) clamp(115px,16vw,190px);gap:clamp(8px,1.3vw,16px)}
-.hero-portfolio .work-item{min-width:0;min-height:0;border:0;border-radius:6px;cursor:zoom-in}
+.hero-portfolio .work-item{min-width:0;min-height:0;border:0;border-radius:0;cursor:zoom-in}
 .hero-portfolio .work-item:nth-child(1){grid-row:span 2}
 .hero-portfolio .work-item:nth-child(4){grid-column:span 2}
 .hero-portfolio .work-thumb{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
@@ -39,22 +39,22 @@
 body:has(.editorial-home) :is(#about,#services,#contact){max-width:1102px;margin:0 auto;padding:3.3rem 0;border-top:1px solid var(--line);border-radius:0;background:transparent}
 body:has(.editorial-home) #about{gap:clamp(1.5rem,5vw,4rem)}
 body:has(.editorial-home) :is(#about,#services,#contact){max-width:min(1102px,90%)}
-body:has(.editorial-home) .about-portrait-img{aspect-ratio:4/3;border:0;border-radius:6px}
+body:has(.editorial-home) .about-portrait-img{aspect-ratio:4/3;border:0;border-radius:0}
 body:has(.editorial-home) .about-stats>div{background:none;border:0;border-radius:0;padding:.3rem 0}
 body:has(.editorial-home) .about-stats{margin-top:1.5rem}
 body:has(.editorial-home) .stat-val{font-size:1.85rem}
 .service-card,.card{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:1.25rem .1rem}
 .service-card .service-name,.card h3{font-size:1.35rem}
-.form-field :is(input,textarea,select){border-width:1px;border-radius:6px}
-.btn,.btn-link,.btn-submit{border-radius:6px}
+.form-field :is(input,textarea,select){border-width:1px;border-radius:0}
+.btn,.btn-link,.btn-submit{border-radius:0}
 .gallery-index{gap:.25rem .6rem;margin-bottom:2rem}
-.gallery-index a{border:0;border-radius:4px;padding:.45rem .55rem;font-weight:500}
+.gallery-index a{border:0;border-radius:0;padding:.45rem .55rem;font-weight:500}
 .gallery-index a:hover{text-decoration:underline;text-underline-offset:.3em}
 .shoot-label-num{display:none}
 .shoot-label{margin-bottom:.65rem}
 .shoot-divider{height:1px;margin:3rem 0}
-.photo-grid .photo-card{background:transparent;border:0;border-radius:6px;box-shadow:none}
-.photo-grid .photo-card-img{border-radius:6px}
+.photo-grid .photo-card{background:transparent;border:0;border-radius:0;box-shadow:none}
+.photo-grid .photo-card-img{border-radius:0}
 .photo-grid .photo-card-overlay{background:transparent;padding:.6rem .15rem}
 .photo-grid .photo-card-title{font-size:1rem}
 .photo-grid .photo-card-meta{font-size:.8rem;line-height:1.45}
@@ -80,3 +80,6 @@ footer{font-size:.82rem;gap:.75rem;padding:1.5rem clamp(1.1rem,4vw,3rem)}
  .service-card,.card{padding:1.2rem 0}
 }
 @media(max-width:400px){.hero-portfolio .work-cat{display:none}.hero-portfolio .work-title{font-size:.85rem}.hero-actions{gap:.6rem 1rem}}
+
+/* Square frame edges throughout the public site. Keep the circular Portal iris and its artwork intact. */
+.nav-links a,.nav-services summary,.nav-service-list,.menu-btn,.theme-btn,.portal-exit,.eyebrow,.skip-link,.reel-img,.reel-controls button,.work-item,.about-portrait-img,.portrait-tag,.about-stats>div,.service-card,.card,.slot,.band,.num,.shoot-label-num,.shoot-divider,.gallery-index a,.gallery-empty,.photo-card,.service-portfolio .photo-card,.project-layout .project-photo,.project-detail,.project-placeholder,.about-me-placeholder,.about-me-portrait img,.form-field input,.form-field textarea,.form-field select,.btn,.btn-link,.btn-submit,.to-top,.lightbox,.lightbox button,#about{border-radius:0}
