@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["**/.*"],
+    "redirects": [
+      {
+        "source": "/admin{,/**}",
+        "destination": "https://jaden.gorrillas.net/admin/",
+        "type": 302
+      },
+      {
+        "regex": "^/([^./]+)$",
+        "destination": "/:1.html",
+        "type": 302
+      }
+    ]
+  },
+  "emulators": {
+    "hosting": { "port": 5055 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}
